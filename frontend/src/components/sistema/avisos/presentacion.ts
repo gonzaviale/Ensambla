@@ -28,6 +28,9 @@ export const NOMBRE_DE_TIPO: Record<TipoDeAviso, string> = {
 
 export const NIVEL_DE_AVISO = { 3: 'Urgente', 2: 'Para hoy', 1: 'Para mirar' } as const;
 
+/** Arranca abierta solo la primera sección: muestra información y enseña que las demás se despliegan. */
+export const seAbreAlEmpezar = (posicion: number) => posicion === 0;
+
 /** Lo que dice el botón: la acción, tal cual («Subir a $ 3.820», «Cargar entrada»). */
 export function textoDeAccion(accion: AccionDeAviso) {
   return accion.texto;

@@ -157,6 +157,15 @@ describe('la campana y la pantalla de avisos', () => {
     entoncesHayFilasDeAviso(panel, 0, '.aviso-fila.p1');
   });
 
+  it('cada categoría es un desplegable: la primera arranca abierta y se cierra al tocarla', async () => {
+    const { user } = await abrirConDemo();
+
+    const panel = await abrirPanel(user);
+    const primera = within(panel).getAllByRole('button', { expanded: true })[0] as HTMLElement;
+    await user.click(primera);
+    expect(primera).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('la pestaña «Avisos» de arriba abre la misma pantalla', async () => {
     setupUsuarioConSesion();
     renderApp('/inicio');
