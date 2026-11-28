@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { ComboboxBuscable } from '@/components/sistema/editor/ComboboxBuscable';
 import { ClienteCajaForm } from './ClienteCajaForm';
 import { useSistemaStore } from '@/stores/sistemaStore';
-import { allBlocks, makeBlock, normalize } from '@/lib/sistema/core';
+import { allBlocks, makeBlock } from '@/lib/sistema/core';
 import { clientesCaja, guardarClienteCaja } from '@/lib/clientesCaja';
 import type { ErroresFila, Valor } from '@/lib/sistema/tipos';
 
@@ -19,7 +20,6 @@ export function SelectorClienteCaja({
   onCliente: (id: string) => void;
 }) {
   const sistema = useSistemaStore((s) => s.sistemas.find((item) => item.id === sistemaId));
-  const [consulta, setConsulta] = useState('');
   const [creando, setCreando] = useState(false);
   const [nueva] = useState(() => makeBlock('clients'));
   if (!sistema) return null;
@@ -30,6 +30,11 @@ export function SelectorClienteCaja({
   const tabla = tablas.find((b) => b.type === 'clients' && (!destino || b.id === destino));
   const clientes = clientesCaja(sistema).filter((c) => !destino || c.tabla.id === destino);
   const elegido = clientes.find((c) => c.fila.id === clienteId);
+  const opcionesDeClientes = clientes.map(({ fila }) => ({
+    id: fila.id,
+    texto: `${String(fila.name)}${fila.phone ? ` · ${String(fila.phone)}` : ''}`,
+  }));
+  const elegirCliente = (id: string) => id && onCliente(id);
   const guardar = (valores: Record<string, Valor>): ErroresFila => {
     let errores: ErroresFila = {};
     let id = '';
@@ -41,7 +46,6 @@ export function SelectorClienteCaja({
     if (id) {
       onCliente(id);
       setCreando(false);
-      setConsulta('');
     }
     return errores;
   };
@@ -52,33 +56,16 @@ export function SelectorClienteCaja({
           Cliente: <strong>{String(elegido.fila.name)}</strong>
         </p>
       )}
-      <label>
-        Buscar cliente para la venta
-        <input
-          value={consulta}
-          disabled={bloqueado}
-          placeholder="Nombre o teléfono"
-          onChange={(e) => setConsulta(e.target.value)}
-        />
-      </label>
-      <div className="caja-opciones caja-opciones-clientes">
-        {clientes
-          .filter(({ fila }) =>
-            normalize(`${fila.name} ${fila.phone ?? ''}`).includes(normalize(consulta)),
-          )
-          .map(({ fila }) => (
-            <button
-              key={fila.id}
-              type="button"
-              disabled={bloqueado}
-              aria-pressed={clienteId === fila.id}
-              onClick={() => onCliente(fila.id)}
-            >
-              {String(fila.name)}
-              {fila.phone ? ` · ${String(fila.phone)}` : ''}
-            </button>
-          ))}
-      </div>
+      <label htmlFor={`cliente-${ventasId}`}>Buscar cliente para la venta</label>
+      <ComboboxBuscable
+        id={`cliente-${ventasId}`}
+        etiqueta="Buscar cliente para la venta"
+        opciones={opcionesDeClientes}
+        elegida={clienteId}
+        alElegir={elegirCliente}
+        placeholder="Nombre o teléfono"
+        deshabilitado={bloqueado}
+      />
       {!clientes.length && <p className="caja-ayuda">Todavía no hay clientes cargados.</p>}
       <button
         type="button"

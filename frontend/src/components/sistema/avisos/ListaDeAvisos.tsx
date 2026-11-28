@@ -1,7 +1,7 @@
 import type { AccionDeAviso, Aviso } from '@/lib/sistema/alertas';
 import { EstadoVacioDeAvisos } from './EstadoVacioDeAvisos';
 import { SeccionDeAvisos } from './SeccionDeAvisos';
-import { agruparAvisos } from './presentacion';
+import { agruparAvisos, seAbreAlEmpezar } from './presentacion';
 
 type Props = {
   avisos: Aviso[];
@@ -38,10 +38,11 @@ function Secciones({
   onAccion,
   onDescartar,
 }: Pick<Props, 'avisos' | 'foco' | 'onAccion' | 'onDescartar'>) {
-  return agruparAvisos(avisos).map(({ clave, avisos: juntos }) => (
+  return agruparAvisos(avisos).map(({ clave, avisos: juntos }, posicion) => (
     <SeccionDeAvisos
       key={clave}
       avisos={juntos}
+      abiertaAlEmpezar={seAbreAlEmpezar(posicion)}
       foco={foco}
       onAccion={onAccion}
       onDescartar={onDescartar}

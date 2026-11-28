@@ -157,6 +157,15 @@ describe('la campana y la pantalla de avisos', () => {
     entoncesHayFilasDeAviso(panel, 0, '.aviso-fila.p1');
   });
 
+  it('cada categoría es un desplegable: la primera arranca abierta y se cierra al tocarla', async () => {
+    const { user } = await abrirConDemo();
+
+    const panel = await abrirPanel(user);
+    const primera = within(panel).getAllByRole('button', { expanded: true })[0] as HTMLElement;
+    await user.click(primera);
+    expect(primera).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('la pestaña «Avisos» de arriba abre la misma pantalla', async () => {
     setupUsuarioConSesion();
     renderApp('/inicio');
@@ -678,7 +687,8 @@ describe('los avisos del motor del servidor', () => {
     const modal = await screen.findByRole('dialog', { name: 'Registrar entrada' }, ESPERA);
     // Mientras no se guarda la entrada, el aviso sigue pendiente.
     expect(estado.avisosDelServidor.get(usuario.email)?.[0]?.estado).toBe('PENDIENTE');
-    await user.selectOptions(within(modal).getByLabelText(/Producto/), producto.id);
+    await user.click(within(modal).getByRole('combobox', { name: /Producto/ }));
+    await user.click(await screen.findByRole('option', { name: producto.name }));
     await user.type(within(modal).getByLabelText(/Cantidad/), '20');
     await user.click(within(modal).getByRole('button', { name: 'Guardar' }));
 
