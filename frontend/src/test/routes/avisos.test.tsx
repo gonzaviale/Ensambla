@@ -687,7 +687,8 @@ describe('los avisos del motor del servidor', () => {
     const modal = await screen.findByRole('dialog', { name: 'Registrar entrada' }, ESPERA);
     // Mientras no se guarda la entrada, el aviso sigue pendiente.
     expect(estado.avisosDelServidor.get(usuario.email)?.[0]?.estado).toBe('PENDIENTE');
-    await user.selectOptions(within(modal).getByLabelText(/Producto/), producto.id);
+    await user.click(within(modal).getByRole('combobox', { name: /Producto/ }));
+    await user.click(await screen.findByRole('option', { name: producto.name }));
     await user.type(within(modal).getByLabelText(/Cantidad/), '20');
     await user.click(within(modal).getByRole('button', { name: 'Guardar' }));
 

@@ -110,7 +110,8 @@ async function cuandoSeElijeFiada() {
 
 async function cuandoSeEligeAAna() {
   await user.click(screen.getByRole('button', { name: 'Elegir quién debe' }));
-  await user.click(screen.getByRole('button', { name: 'Ana López' }));
+  await user.click(screen.getByRole('combobox', { name: 'Buscar cliente para la venta' }));
+  await user.click(screen.getByRole('option', { name: /Ana López/ }));
 }
 
 async function cuandoSeEligeAAnaYSeGuardaElFiado() {
