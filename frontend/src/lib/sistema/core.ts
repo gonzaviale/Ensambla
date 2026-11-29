@@ -15,6 +15,7 @@ import type {
   Valor,
 } from './tipos';
 import { motivoParaNoQuitarLaSeccion, sePuedeQuitarLaSeccion } from './estructuraFija';
+import { completarLaCarga } from './valoresDeArranque';
 
 // Motor local de Ensambla: define bloques, campos y registros. Es independiente de la
 // interfaz. Igual que en el mockup, muchas funciones modifican el sistema que reciben (los tests y la
@@ -49,8 +50,7 @@ const CONTENIDO_INICIAL: Partial<Record<TipoBloque, string>> = {
   note: 'Este espacio es tuyo. Agregá instrucciones, ideas o lo que quieras tener a mano.',
 };
 const MOVIMIENTOS_DE_PLANTILLA: Partial<Record<ClavePlantilla, TipoBloque[]>> = {
-  business: ['entries', 'exits'],
-  shop: ['entries'],
+  business: ['exits'],
 };
 const ANCHO_POR_DISTRIBUCION: Record<Distribucion, (bloque: Bloque) => Ancho> = {
   single: () => 'full',
@@ -93,6 +93,12 @@ const sumar = (filas: Fila[], valorDe: (fila: Fila) => number) =>
   filas.reduce((suma, fila) => suma + valorDe(fila), 0);
 
 export function makeBlock(type: TipoBloque, examples = false): Bloque {
+  const bloque = bloqueVacio(type);
+  if (examples) bloque.rows = ejemplosDe(bloque);
+  return bloque;
+}
+
+function bloqueVacio(type: TipoBloque): Bloque {
   const def = CATALOG[type];
   return {
     id: id(),
@@ -102,13 +108,15 @@ export function makeBlock(type: TipoBloque, examples = false): Bloque {
     color: def.color,
     width: ANCHO_MEDIO.includes(type) ? 'half' : 'full',
     fields: clone(def.fields),
-    rows: examples ? ejemplosDe(type) : [],
+    rows: [],
     content: CONTENIDO_INICIAL[type] ?? '',
   };
 }
 
-const ejemplosDe = (tipo: TipoBloque): Fila[] =>
-  CATALOG[tipo].examples.map((fila) => ({ ...clone(fila), id: id(), __example: true }));
+const ejemplosDe = (bloque: Bloque): Fila[] =>
+  CATALOG[bloque.type].examples.map((fila) =>
+    completarLaCarga(bloque, { ...clone(fila), id: id(), __example: true }),
+  );
 
 export function makeSystem(name: string, types: TipoBloque[] = [], examples = false): Sistema {
   const blocks = types.filter((tipo) => CATALOG[tipo]).map((tipo) => makeBlock(tipo, examples));
@@ -271,7 +279,8 @@ export function upsertRow(
   sistema: Sistema,
 ): ResultadoFila {
   if (filaId && esVentaDeCaja(bloque, filaId)) return errorDeVentaDeCaja();
-  const valores = resolveValues(bloque, valoresIniciales, sistema);
+  const pedidos = filaId ? valoresIniciales : completarLaCarga(bloque, valoresIniciales);
+  const valores = resolveValues(bloque, pedidos, sistema);
   const errores = validateRow(bloque, valores, sistema, filaId);
   if (!sinErrores(errores)) return { errors: errores };
   const indice = filaId ? bloque.rows.findIndex((fila) => fila.id === filaId) : -1;

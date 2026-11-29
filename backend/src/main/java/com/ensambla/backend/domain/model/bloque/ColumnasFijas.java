@@ -1,6 +1,7 @@
 package com.ensambla.backend.domain.model.bloque;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 /** Las columnas fijas de cada tipo de sección. La tabla completa y su porqué están en docs/estructura-fija.md. */
 final class ColumnasFijas {
@@ -50,6 +51,13 @@ final class ColumnasFijas {
                 ColumnaFija.moneda("total", "Importe", "calcular tus costos y tu ganancia").siempreObligatoria(),
                 ColumnaFija.lista("category", "Categoría", "separar la mercadería de los otros gastos",
                         CATEGORIAS_DE_GASTO, List.of("Mercadería")));
+    }
+
+    /** Un movimiento que además dice cuándo entró la mercadería. */
+    static List<ColumnaFija> deEntradas() {
+        return Stream.concat(deMovimientos().stream(),
+                        Stream.of(ColumnaFija.fecha("date", "Fecha", "ubicar cada ingreso en el tiempo")))
+                .toList();
     }
 
     static List<ColumnaFija> deMovimientos() {

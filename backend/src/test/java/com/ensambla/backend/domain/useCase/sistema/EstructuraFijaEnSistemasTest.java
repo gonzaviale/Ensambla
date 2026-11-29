@@ -68,7 +68,7 @@ class EstructuraFijaEnSistemasTest {
 
         cuandoSeListanLosNegocios();
 
-        entoncesSeVenLasCuatroSeccionesObligatorias();
+        entoncesSeVenLasCincoSeccionesObligatorias();
         entoncesSeGuardaElNegocioCompleto();
     }
 
@@ -181,15 +181,15 @@ class EstructuraFijaEnSistemasTest {
         return captor.getValue();
     }
 
-    private void entoncesSeVenLasCuatroSeccionesObligatorias() {
+    private void entoncesSeVenLasCincoSeccionesObligatorias() {
         assertThat(listados.get(0).sections().get(0).blocks()).extracting(BloqueItem::type)
-                .containsExactly("inventory", "clients", "sales", "expenses");
+                .containsExactly("inventory", "clients", "sales", "expenses", "entries");
     }
 
     private void entoncesSeGuardaElNegocioCompleto() {
         assertThat(elSistemaGuardado().proyecto().getBloques()).extracting(Bloque::getTipo)
                 .containsExactlyInAnyOrder(TipoBloque.INVENTARIO, TipoBloque.CLIENTES, TipoBloque.VENTAS,
-                        TipoBloque.GASTOS);
+                        TipoBloque.GASTOS, TipoBloque.ENTRADAS);
     }
 
     private void entoncesNoSeGuardaNada() {

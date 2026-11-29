@@ -201,7 +201,7 @@ export const CATALOG: Record<TipoBloque, DefinicionDeBloque> = {
     fields: [
       fija('product', 'Producto', 'relation', { required: true }),
       fija('quantity', 'Cantidad', 'number', { required: true, min: 1 }),
-      campo('date', 'Fecha', 'date'),
+      fija('date', 'Fecha', 'date'),
       campo('notes', 'Referencia'),
     ],
     examples: [],
@@ -229,11 +229,11 @@ export const TEMPLATES: Record<ClavePlantilla, DefinicionDePlantilla> = {
     name: 'Almacén o kiosco',
     subtitle: 'Vendé, descontá stock y mirá qué se mueve.',
     description:
-      'Para almacenes, kioscos y minimercados: productos con costo y precio, cada venta y tus clientes con su fiado.',
+      'Para almacenes, kioscos y minimercados: productos con costo y precio, cada venta, la mercadería que entra y tus clientes con su fiado.',
     icon: 'check-circle',
     color: 'yellow',
-    types: ['inventory', 'sales', 'clients'],
-    tags: ['Productos', 'Ventas', 'Clientes'],
+    types: ['inventory', 'sales', 'clients', 'entries'],
+    tags: ['Productos', 'Ventas', 'Clientes', 'Entradas'],
     defaultName: 'Mi almacén',
   },
   warehouse: {
@@ -251,11 +251,11 @@ export const TEMPLATES: Record<ClavePlantilla, DefinicionDePlantilla> = {
     name: 'Pedidos y clientes',
     subtitle: 'Las piezas de tu comercio, juntas.',
     description:
-      'Un punto de partida para vender por encargo: productos, precios, pedidos y clientes.',
+      'Un punto de partida para vender por encargo: productos, precios, pedidos, clientes y las entradas de mercadería.',
     icon: 'grid',
     color: 'coral',
-    types: ['orders', 'clients', 'inventory'],
-    tags: ['Pedidos', 'Clientes', 'Productos y stock'],
+    types: ['orders', 'clients', 'inventory', 'entries'],
+    tags: ['Pedidos', 'Clientes', 'Productos y stock', 'Entradas'],
     defaultName: 'Mi negocio',
   },
 };

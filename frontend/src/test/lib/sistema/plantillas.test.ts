@@ -61,14 +61,9 @@ type PiezasDePlantilla = {
 };
 
 const PIEZAS_POR_PLANTILLA: PiezasDePlantilla[] = [
-  { clave: 'shop', opciones: {}, piezas: ['inventory', 'sales', 'clients'] },
+  { clave: 'shop', opciones: {}, piezas: ['inventory', 'sales', 'clients', 'entries'] },
   { clave: 'warehouse', opciones: {}, piezas: ['inventory', 'entries', 'exits'] },
-  { clave: 'business', opciones: {}, piezas: ['orders', 'clients', 'inventory'] },
-  {
-    clave: 'shop',
-    opciones: { movements: true },
-    piezas: ['inventory', 'sales', 'clients', 'entries'],
-  },
+  { clave: 'business', opciones: {}, piezas: ['orders', 'clients', 'inventory', 'entries'] },
   {
     clave: 'business',
     opciones: { movements: true, expenses: true },

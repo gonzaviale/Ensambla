@@ -1,5 +1,7 @@
 package com.ensambla.backend.infrastructure.ia;
 
+import com.ensambla.backend.domain.model.catalogo.CodigosDeProductos;
+import com.ensambla.backend.domain.model.catalogo.ProductoConCodigo;
 import com.ensambla.backend.domain.model.sami.DiccionarioSami;
 import com.ensambla.backend.domain.model.sami.taller.CatalogoComponentes;
 import com.ensambla.backend.domain.model.sami.taller.KitRubro;
@@ -92,6 +94,13 @@ public class SamiConfig {
     KitsRubro kitsRubro(ObjectMapper objectMapper) {
         String json = RecursoTexto.contenido(new ClassPathResource("ia/kits-rubro.json"));
         return new KitsRubro(List.of(objectMapper.readValue(json, KitRubro[].class)));
+    }
+
+    /** Los códigos de barras de {@code ia/codigos-de-productos.json}; si alguno es inválido no levanta. */
+    @Bean
+    CodigosDeProductos codigosDeProductos(ObjectMapper objectMapper) {
+        String json = RecursoTexto.contenido(new ClassPathResource("ia/codigos-de-productos.json"));
+        return new CodigosDeProductos(List.of(objectMapper.readValue(json, ProductoConCodigo[].class)));
     }
 
     @Bean

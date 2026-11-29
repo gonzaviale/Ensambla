@@ -1,5 +1,6 @@
 package com.ensambla.backend.infrastructure.config.useCase;
 
+import com.ensambla.backend.domain.model.catalogo.CodigosDeProductos;
 import com.ensambla.backend.domain.model.procesamiento.PoliticaProcesamiento;
 import com.ensambla.backend.domain.model.sami.DiccionarioSami;
 import com.ensambla.backend.domain.model.sami.taller.CatalogoComponentes;
@@ -43,12 +44,13 @@ public class SamiUseCaseConfig {
                                                ConsumoSamiRepository consumoSamiRepository,
                                                CatalogoComponentes catalogoComponentes,
                                                KitsRubro kitsRubro,
+                                               CodigosDeProductos codigosDeProductos,
                                                ControlPlanService controlPlanService,
                                                PoliticaProcesamiento politicaProcesamiento,
                                                Clock clock,
                                                SamiProperties samiProperties) {
         return new ConversarEnTaller(negocioRepository, tallerIaPort, consumoSamiRepository, catalogoComponentes,
-                kitsRubro, controlPlanService, clock, samiProperties.limiteDiarioTaller(),
+                kitsRubro, codigosDeProductos, controlPlanService, clock, samiProperties.limiteDiarioTaller(),
                 politicaProcesamiento.limiteDiario());
     }
 

@@ -257,12 +257,12 @@ export const entoncesSamiArmaUnaBaseQueSeVeALaDerecha = async () => {
   expect(screen.queryByText(/sin guardar/i)).toBeNull();
   expect(screen.getByText(/^Te armé los productos/)).toBeVisible();
   expect(await screen.findByText(/Ya lo podés ver a la derecha\./, {}, ESPERA)).toBeVisible();
-  expect(cantidadDePiezasDeLaPropuesta()).toBe(4);
+  expect(cantidadDePiezasDeLaPropuesta()).toBe(5);
   expect(campoDeLosAjustes()).toBeVisible();
 };
 
-export const entoncesLaPropuestaYaTraeLasCuatroSeccionesQueEnsamblaNecesita = () => {
-  expect(piezasDeLaPropuesta()).toEqual(['Productos', 'Ventas', 'Clientes', 'Gastos']);
+export const entoncesLaPropuestaYaTraeLasCincoSeccionesQueEnsamblaNecesita = () => {
+  expect(piezasDeLaPropuesta()).toEqual(['Productos', 'Ventas', 'Clientes', 'Gastos', 'Entradas']);
 };
 
 export const entoncesSamiSumaElProveedorALaPropuesta = async () => {
@@ -281,7 +281,7 @@ export const entoncesLaPiezaOcupaLaFilaCompleta = () => {
 
 export const entoncesLaPiezaYaNoEstaEnLaPropuesta = () => {
   expect(screen.queryByRole('button', { name: /^Pedidos/ })).toBeNull();
-  expect(cantidadDePiezasDeLaPropuesta()).toBe(4);
+  expect(cantidadDePiezasDeLaPropuesta()).toBe(5);
 };
 
 export const entoncesLaPiezaDeClientesNoSePuedeQuitar = () => {
@@ -322,7 +322,7 @@ export const entoncesNoSeGuardaYElFormularioSigueAbierto = async () => {
 };
 
 export const entoncesLaPropuestaTieneUnaPiezaMas = () => {
-  expect(cantidadDePiezasDeLaPropuesta()).toBe(5);
+  expect(cantidadDePiezasDeLaPropuesta()).toBe(6);
 };
 
 export const entoncesTodasLasPiezasOcupanLaFilaCompleta = () => {

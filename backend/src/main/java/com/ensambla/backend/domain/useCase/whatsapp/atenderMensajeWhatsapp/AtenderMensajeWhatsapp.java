@@ -14,6 +14,7 @@ import com.ensambla.backend.domain.repository.campo.CampoRepository;
 import com.ensambla.backend.domain.repository.procesamiento.ProcesamientoRepository;
 import com.ensambla.backend.domain.repository.registro.RegistroRepository;
 import com.ensambla.backend.domain.repository.sami.ConsumoSamiRepository;
+import com.ensambla.backend.domain.repository.sistema.SistemaRepository;
 import com.ensambla.backend.domain.repository.whatsapp.MensajeWhatsappRepository;
 import com.ensambla.backend.domain.repository.whatsapp.PropuestaWhatsappRepository;
 import com.ensambla.backend.domain.repository.whatsapp.VinculoWhatsappRepository;
@@ -48,7 +49,7 @@ public class AtenderMensajeWhatsapp {
                                   PropuestaWhatsappRepository propuestaRepository,
                                   ProcesamientoRepository procesamientoRepository, CampoRepository campoRepository,
                                   BloqueRepository bloqueRepository, RegistroRepository registroRepository,
-                                  ControlPlanService controlPlanService, ConsumoSamiRepository consumoSamiRepository,
+                                  SistemaRepository sistemaRepository, ControlPlanService controlPlanService, ConsumoSamiRepository consumoSamiRepository,
                                   InterpreteRegistrosIaPort interpreteIa, LectorCuadernoPort lectorCuadernoPort,
                                   MensajeriaWhatsappPort mensajeria, TransaccionPort transaccionPort, Clock clock,
                                   PoliticaAtencionWhatsapp politica) {
@@ -56,7 +57,8 @@ public class AtenderMensajeWhatsapp {
         this.vinculoRepository = vinculoRepository;
         this.conversacion = new Conversacion(mensajeria);
         this.despacho = new ArmadoDelDespacho(propuestaRepository, procesamientoRepository, campoRepository,
-                bloqueRepository, registroRepository, controlPlanService, consumoSamiRepository, interpreteIa,
+                bloqueRepository, registroRepository, sistemaRepository, controlPlanService, consumoSamiRepository,
+                interpreteIa,
                 lectorCuadernoPort, transaccionPort, politica, conversacion).armar();
         this.clock = clock;
         this.politica = politica;

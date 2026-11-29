@@ -68,6 +68,13 @@ public record FilaPropuesta(Map<String, String> valores, Set<String> dudosos, St
         return new FilaPropuesta(valores, dudosos, registroId, nombreExistente, campoNombre, antes, todos);
     }
 
+    /** La misma fila, con esos valores en los campos que no trae. */
+    public FilaPropuesta completadaCon(Map<String, String> faltantes) {
+        Map<String, String> todos = new LinkedHashMap<>(faltantes);
+        todos.putAll(valores);
+        return new FilaPropuesta(todos, dudosos, registroId, nombreExistente, campoNombre, antes, vinculos);
+    }
+
     /** La misma fila sin ese valor: un vínculo que no se puede resolver no se carga. */
     public FilaPropuesta sinValor(String campo) {
         Map<String, String> otros = new LinkedHashMap<>(valores);

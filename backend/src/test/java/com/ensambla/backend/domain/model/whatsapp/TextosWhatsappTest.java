@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -43,6 +44,14 @@ class TextosWhatsappTest {
         entoncesSinTablasMandaAArmarElNegocio();
         entoncesLaBienvenidaPideUnaFotoDelCuaderno();
         entoncesAlVincularHablaDelNegocio();
+    }
+
+    @Test
+    @DisplayName("Una carga que sumó stock avisa en qué tabla quedó anotado el ingreso")
+    void unaCargaQueSumoStockAvisaEnQueTablaQuedoAnotadoElIngreso() {
+        cuandoSeAvisaUnaCargaDeStockAnotadaEn("Entradas");
+
+        entoncesElTextoDice("Anoté el ingreso de stock en *Entradas*.");
     }
 
     @Test
@@ -201,7 +210,11 @@ class TextosWhatsappTest {
     private void cuandoSeAvisaQueSeGuardaronVentasConStock() {
         texto = TextosWhatsapp.guardado(2, 0, "Ventas", List.of("Marta en Clientes"), List.of(
                 MovimientoDeStock.aplicar("Leche", new BigDecimal("15"), new BigDecimal("2"), -1),
-                MovimientoDeStock.aplicar("Yerba", new BigDecimal("1"), new BigDecimal("3"), -1)));
+                MovimientoDeStock.aplicar("Yerba", new BigDecimal("1"), new BigDecimal("3"), -1)), Optional.empty());
+    }
+
+    private void cuandoSeAvisaUnaCargaDeStockAnotadaEn(String entradas) {
+        texto = TextosWhatsapp.guardado(1, 0, "Stock", List.of(), List.of(), Optional.of(entradas));
     }
 
     private void cuandoSeAvisanLosDatosInvalidos(Map<String, String> errores, Map<String, String> nombres) {

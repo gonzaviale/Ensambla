@@ -42,6 +42,7 @@ import com.ensambla.backend.domain.repository.campo.CampoRepository;
 import com.ensambla.backend.domain.repository.procesamiento.ProcesamientoRepository;
 import com.ensambla.backend.domain.repository.registro.RegistroRepository;
 import com.ensambla.backend.domain.repository.sami.ConsumoSamiRepository;
+import com.ensambla.backend.domain.repository.sistema.SistemaRepository;
 import com.ensambla.backend.domain.repository.whatsapp.MensajeWhatsappRepository;
 import com.ensambla.backend.domain.repository.whatsapp.PropuestaWhatsappRepository;
 import com.ensambla.backend.domain.repository.whatsapp.VinculoWhatsappRepository;
@@ -104,7 +105,7 @@ class AtenderMensajeWhatsappTest {
     private final MensajeriaWhatsappPort mensajeria = mock(MensajeriaWhatsappPort.class);
     private final AtenderMensajeWhatsapp atender = new AtenderMensajeWhatsapp(mensajeRepository, vinculoRepository,
             propuestaRepository, procesamientoRepository, campoRepository, bloqueRepository, registroRepository,
-            controlPlanService, consumoSamiRepository, interpreteIa, lectorCuadernoPort, mensajeria,
+            mock(SistemaRepository.class), controlPlanService, consumoSamiRepository, interpreteIa, lectorCuadernoPort, mensajeria,
             new TransaccionDirecta(), Clock.fixed(INSTANTE, ZoneOffset.UTC),
             new PoliticaAtencionWhatsapp(60, 100, 0.6, Duration.ofMinutes(2)));
 

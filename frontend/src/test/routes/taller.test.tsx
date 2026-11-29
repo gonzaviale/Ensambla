@@ -48,7 +48,7 @@ import {
   entoncesLaPiezaSeLlamaComoLaPersonaQuiso,
   entoncesLaPiezaYaNoEstaEnLaPropuesta,
   entoncesLaPropuestaTieneUnaPiezaMas,
-  entoncesLaPropuestaYaTraeLasCuatroSeccionesQueEnsamblaNecesita,
+  entoncesLaPropuestaYaTraeLasCincoSeccionesQueEnsamblaNecesita,
   entoncesLaSeccionSeGuardaSinEjemplosYSeAbreLista,
   entoncesLosRegistrosEditadosYPropiosPasanAlSistema,
   entoncesNoSeGuardaYElFormularioSigueAbierto,
@@ -155,10 +155,10 @@ describe('el taller de Sami', () => {
     await entoncesSamiSumaElProveedorALaPropuesta();
   });
 
-  it('lo que Sami arma desde cero ya trae las cuatro secciones que Ensambla necesita', async () => {
+  it('lo que Sami arma desde cero ya trae las cinco secciones que Ensambla necesita', async () => {
     await cuandoSamiArmaLaPropuesta();
 
-    entoncesLaPropuestaYaTraeLasCuatroSeccionesQueEnsamblaNecesita();
+    entoncesLaPropuestaYaTraeLasCincoSeccionesQueEnsamblaNecesita();
   });
 
   it('se puede cambiar el nombre de una pieza', async () => {

@@ -165,7 +165,7 @@ describe('agregar y quitar piezas', () => {
 
     cuandoSamiPide(agregarPieza('inventory'), agregarPieza('turnos'));
 
-    entoncesHayPiezas(3);
+    entoncesHayPiezas(4);
   });
 
   it('suma también la nota y el resumen', () => {
@@ -216,7 +216,7 @@ describe('agregar y quitar piezas', () => {
       quitarPieza('inventario'),
     );
 
-    entoncesHayPiezas(3);
+    entoncesHayPiezas(4);
   });
 
   it('no quita una pieza que no existe', () => {

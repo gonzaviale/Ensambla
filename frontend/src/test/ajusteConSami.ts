@@ -167,7 +167,7 @@ export const entoncesElTallerSeAbreConElSistemaParaAjustarlo = async () => {
 
 export const entoncesSamiAplicaLoQuePidioSinTocarElSistemaGuardado = async () => {
   expect(await screen.findByText(/ahora es Observaciones/, {}, ESPERA)).toBeVisible();
-  expect(pedidos[0]?.estado.piezas.map((pieza) => pieza.tipo)).toEqual(['inventory', 'sales', 'clients']);
+  expect(pedidos[0]?.estado.piezas.map((pieza) => pieza.tipo)).toEqual(['inventory', 'sales', 'clients', 'entries']);
   expect(etiquetas(enElStore(elSistemaQueSeAjusta().id), 'clients')[0]).toBe('Nombre');
   expect(screen.queryByText(/sin guardar/i)).toBeNull();
 };

@@ -206,7 +206,7 @@ export function useCaja(sistemaId: string, inventarioId: string, ventasId: strin
         datos.precio === String(seleccion.producto.price) &&
         datos.modo === 'peso' &&
         datos.favorito === (seleccion.producto.favorite === true) &&
-        datos.controlarStock === (seleccion.producto.stockControl === true)
+        datos.controlarStock === (seleccion.producto.stockControl !== false)
       ) {
         const linea = crearLinea(seleccion.producto, datos.cantidad);
         modificar(agregarLinea(lineasActuales.current, linea));

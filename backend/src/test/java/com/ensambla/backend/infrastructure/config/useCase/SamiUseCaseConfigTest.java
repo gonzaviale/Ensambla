@@ -134,8 +134,8 @@ class SamiUseCaseConfigTest {
 
     private void cuandoSeConversaEnElTallerConLimiteDeFoto(int limiteDeFoto) {
         taller = config.conversarEnTaller(negocioRepository, tallerIaPort, consumoSamiRepository,
-                        SamiPruebas.catalogoReal(), SamiPruebas.kitsReales(), controlPlanService,
-                        politicaProcesamiento(limiteDeFoto), Clock.systemUTC(), propiedades(3))
+                        SamiPruebas.catalogoReal(), SamiPruebas.kitsReales(), SamiPruebas.codigosReales(),
+                        controlPlanService, politicaProcesamiento(limiteDeFoto), Clock.systemUTC(), propiedades(3))
                 .execute(new ConversarEnTallerRequest(USUARIO_ID, "hola", new EstadoTallerItem("", "mosaic", List.of()),
                         List.of(), new ImagenTallerItem("image/png", new byte[]{1, 2, 3})));
     }
