@@ -539,9 +539,9 @@ describe('registros', () => {
 
     await user.click(within(bloquePorNombre('Ventas')).getByRole('button', { name: /Registrar/ }));
     const modal = await screen.findByRole('dialog');
-    await user.selectOptions(
-      within(modal).getByLabelText(/Producto/),
-      tipoDeBloque('inventory').rows[0]?.id ?? '',
+    await user.click(within(modal).getByRole('combobox', { name: /Producto/ }));
+    await user.click(
+      screen.getByRole('option', { name: String(tipoDeBloque('inventory').rows[0]?.name) }),
     );
     await user.type(within(modal).getByLabelText(/Cantidad/), '2');
     await user.click(within(modal).getByRole('button', { name: 'Guardar' }));

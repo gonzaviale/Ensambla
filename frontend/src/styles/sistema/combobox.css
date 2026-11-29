@@ -1,0 +1,66 @@
+/* Combobox con buscador (campos vinculados, como el producto de una venta). La lista flota; mientras está abierta el modal deja de recortarla para que no se estire ni abra scroll. */
+.combobox {
+  position: relative;
+}
+.combobox .combobox-entrada {
+  padding-right: 46px;
+}
+.combobox-flecha {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  color: var(--c-estructura);
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+.combobox[data-abierto='true'] .combobox-flecha {
+  transform: rotate(180deg);
+}
+.combobox-flecha .icon {
+  width: 18px;
+  height: 18px;
+}
+.combobox-lista {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  max-height: 220px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  border: 2px solid var(--c-borde);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 12px 28px rgb(0 80 106 / 18%);
+  list-style: none;
+}
+.combobox-opcion,
+.combobox-vacio {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.combobox-opcion {
+  cursor: pointer;
+}
+.combobox-opcion.resaltada,
+.combobox-opcion:hover {
+  background: var(--c-estructura);
+  color: #fff;
+}
+.combobox-opcion[aria-selected='true'] {
+  border-left: 4px solid var(--orange);
+}
+
+.modal:has(.combobox[data-abierto='true']),
+.caja-dialogo:has(.combobox[data-abierto='true']) {
+  overflow: visible;
+}

@@ -42,6 +42,8 @@
 @import './armonia.css';
 /* Avisos: secciones, filas y el modal con el porqué (después de armonia para que el color de nivel mande). */
 @import './avisos-lista.css';
+/* Combobox con buscador de los campos vinculados. */
+@import './combobox.css';
 /* T-213: las métricas del Inicio. */
 @import './inicio-orden.css';
 /* T-216: el pie de todas las pantallas. */

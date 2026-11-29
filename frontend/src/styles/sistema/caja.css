@@ -738,6 +738,9 @@
 .caja-ventas-detalle details > .caja-ayuda {
   padding: 0 16px 12px;
 }
+.caja-ventas-detalle details > .btn {
+  margin: 4px 16px 16px;
+}
 .caja-pagos-detalle {
   padding: 8px 16px;
 }
