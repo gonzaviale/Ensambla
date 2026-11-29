@@ -1,5 +1,6 @@
 package com.ensambla.backend.domain.model.sami.taller.herramienta;
 
+import com.ensambla.backend.domain.model.catalogo.CodigosDeProductos;
 import com.ensambla.backend.domain.model.sami.taller.AccionTaller;
 import com.ensambla.backend.domain.model.sami.taller.ArgumentosDeHerramienta;
 import com.ensambla.backend.domain.model.sami.taller.CatalogoComponentes;
@@ -22,12 +23,12 @@ public final class RepertorioDeHerramientas {
     private final Map<HerramientaTaller, HerramientaDeTaller> todas = new EnumMap<>(HerramientaTaller.class);
     private final Map<HerramientaTaller, HerramientaSobreElSistema> sobreElSistema = new EnumMap<>(HerramientaTaller.class);
 
-    public RepertorioDeHerramientas(CatalogoComponentes catalogo, KitsRubro kits) {
+    public RepertorioDeHerramientas(CatalogoComponentes catalogo, KitsRubro kits, CodigosDeProductos codigos) {
         AgregarPieza agregarPieza = new AgregarPieza(catalogo);
         Conectar conectar = new Conectar(catalogo);
         EditarCampo editarCampo = new EditarCampo(catalogo);
         List.of(agregarPieza, new QuitarPieza(catalogo), new RenombrarPieza(), new RenombrarSistema(), new AgregarCampo(),
-                new QuitarCampo(catalogo), editarCampo, new CargarRegistros(), new EditarRegistros(),
+                new QuitarCampo(catalogo), editarCampo, new CargarRegistros(codigos), new EditarRegistros(),
                 new BorrarRegistros(), conectar, new SepararEnSeccion(), new CambiarDistribucion())
                 .forEach(herramienta -> sobreElSistema.put(herramienta.herramienta(), herramienta));
         todas.putAll(sobreElSistema);

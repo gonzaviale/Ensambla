@@ -1,4 +1,5 @@
 import { allBlocks, camposDeVinculo, id, normalize, wireSystem } from '../core';
+import { completarLaCarga } from '../valoresDeArranque';
 import type { Bloque, Campo, Fila, Sistema, Valor } from '../tipos';
 import {
   MAXIMO_DE_EJEMPLOS,
@@ -41,7 +42,7 @@ function filasDeSami(pieza: Bloque, crudas: unknown, maximo: number, deEjemplo: 
   for (const cruda of lista(crudas).filter(esObjeto)) {
     if (filas.length >= maximo) break;
     const fila = filaDeSami(pieza, cruda, deEjemplo);
-    if (principal && fila[principal] !== undefined) filas.push(fila);
+    if (principal && fila[principal] !== undefined) filas.push(completarLaCarga(pieza, fila));
   }
   return filas;
 }
@@ -97,8 +98,18 @@ export function cargarRegistros(
   const filas = filasDeSami(pieza, args.filas, MAXIMO_DE_REGISTROS, false);
   if (!filas.length) return `No pude cargar esos registros en ${enMinuscula(pieza)}.`;
   reemplazarLosEjemplos(pieza, filas);
+  soltarLosCodigosRepetidos(pieza);
   for (const fila of filas) registrosNuevos.add(fila.id);
   return hecho(`Cargué ${cantidadDeRegistros(filas.length)} en ${enMinuscula(pieza)}.`);
+}
+
+/** Un código de barras es de un solo producto: el stock no se puede guardar con dos filas que lleven el mismo. */
+function soltarLosCodigosRepetidos(pieza: Bloque) {
+  const usados = new Set<Valor>();
+  for (const fila of pieza.rows.filter((item) => item.barcode)) {
+    if (usados.has(fila.barcode)) delete fila.barcode;
+    else usados.add(fila.barcode);
+  }
 }
 
 /**

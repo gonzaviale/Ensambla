@@ -15,11 +15,11 @@ class TipoBloqueTest {
     private TipoBloque tipo;
 
     @Test
-    @DisplayName("Todo negocio necesita Stock, Clientes, Ventas y Gastos")
-    void todoNegocioNecesitaStockClientesVentasYGastos() {
+    @DisplayName("Todo negocio necesita Stock, Clientes, Ventas, Gastos y Entradas")
+    void todoNegocioNecesitaStockClientesVentasGastosYEntradas() {
         cuandoSePidenLosTiposObligatorios();
 
-        entoncesSonStockClientesVentasYGastos();
+        entoncesSonStockClientesVentasGastosYEntradas();
     }
 
     @Test
@@ -78,9 +78,9 @@ class TipoBloqueTest {
         obligatorios = TipoBloque.obligatorios();
     }
 
-    private void entoncesSonStockClientesVentasYGastos() {
+    private void entoncesSonStockClientesVentasGastosYEntradas() {
         assertThat(obligatorios).containsExactly(TipoBloque.INVENTARIO, TipoBloque.CLIENTES, TipoBloque.VENTAS,
-                TipoBloque.GASTOS);
+                TipoBloque.GASTOS, TipoBloque.ENTRADAS);
     }
 
     private void entoncesLlevanColumnasFijas(TipoBloque... tipos) {

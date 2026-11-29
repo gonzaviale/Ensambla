@@ -51,8 +51,8 @@
     ],
     "conexiones": [],
     "pregunta": {
-      "pregunta": "¿Sumamos las entradas de mercadería para que el stock se actualice solo?",
-      "opciones": ["Sí, sumalas", "Por ahora no", "Contame cómo funciona"]
+      "pregunta": "¿Querés que te avise qué productos están por debajo del stock mínimo?",
+      "opciones": ["Sí, avisame", "Por ahora no", "Contame cómo funciona"]
     }
   },
   {

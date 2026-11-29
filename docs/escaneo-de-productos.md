@@ -4,6 +4,26 @@ La pantalla de Inventario consulta los catálogos mediante el backend autenticad
 Las consultas funcionan con el backend autenticado y no dependen de adaptadores de Vite.
 La búsqueda no modifica el stock. La persona revisa los datos y confirma la carga.
 
+## Códigos que Sami completa al leer una foto
+
+En el taller, cuando Sami carga productos en el stock, el backend completa el código de barras de los que figuran en
+`backend/src/main/resources/ia/codigos-de-productos.json` (nombre como se lo anota en el cuaderno y GTIN). El nombre
+no tiene que ser idéntico, pero la medida sí: otra presentación es otro código. Para sumar un producto alcanza con
+agregarlo al archivo; si el GTIN no tiene un dígito de control válido, la aplicación no levanta.
+
+La lista inicial es la de la planilla de prueba de un almacén. Origen de cada código:
+
+- **Índice SEPA del repo** (`catalogos/sepa.json.gz`): aceite Cocinero, lavandina Ayudín, fideos Lucchetti
+  (spaghetti), yerba Nobleza Gaucha, dulce de leche Sancor, leche Ilolay (entera), agua Glaciar, harina Favorita 000,
+  Don Satur (bizcochos salados), azúcar Ledesma, cerveza Quilmes y Coca-Cola.
+- **Web** (conviene confirmarlos contra el envase): mayonesa Natura 475 g (Open Food Facts, Pricely, Tienda
+  Inglesa), alfajor Capitán del Espacio negro (kiosco365, Supercoco), Sonrisas 118 g (Open Food Facts) y mermelada
+  La Campagnola BC 454 g (TuChanguito, sabor frutilla; es el menos confiable).
+- **Sin código:** arroz Macovi 1 kg y pan lactal Fargo 360 g no se encontraron; el queso cremoso por kilo se vende
+  por peso.
+
+Cuando la planilla no aclara el sabor o la variedad, se tomó la indicada entre paréntesis.
+
 ## Ejecutar la aplicación real
 
 Requisitos para desarrollo: Java 21 y Node.js 22, como en la configuración existente del proyecto.

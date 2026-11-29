@@ -7,6 +7,7 @@ import com.ensambla.backend.domain.model.registro.MovimientoDeStock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -58,21 +59,23 @@ public final class TextosWhatsapp {
     }
 
     public static String guardado(int nuevas, int actualizadas, String tabla) {
-        return guardado(nuevas, actualizadas, tabla, List.of(), List.of());
+        return guardado(nuevas, actualizadas, tabla, List.of(), List.of(), Optional.empty());
     }
 
     /**
-     * @param sumados lo que se sumó en otras tablas para vincularlo («Marta en Clientes»)
-     * @param stock   cómo quedó el stock de cada producto que movió la carga
+     * @param sumados  lo que se sumó en otras tablas para vincularlo («Marta en Clientes»)
+     * @param stock    cómo quedó el stock de cada producto que movió la carga
+     * @param entradas la tabla donde quedó anotado lo que la carga le sumó al stock
      */
     public static String guardado(int nuevas, int actualizadas, String tabla, List<String> sumados,
-                                  List<MovimientoDeStock> stock) {
+                                  List<MovimientoDeStock> stock, Optional<String> entradas) {
         List<String> lineas = new ArrayList<>();
         lineas.add("Listo, %s en *%s*.".formatted(cambios(nuevas, actualizadas), tabla));
         if (!sumados.isEmpty()) {
             lineas.add("También sumé " + String.join(", ", sumados) + ".");
         }
         stock.forEach(movimiento -> lineas.add(stock(movimiento)));
+        entradas.ifPresent(nombre -> lineas.add("Anoté el ingreso de stock en *%s*.".formatted(nombre)));
         lineas.add("Si tenés la app abierta, actualizá la página para verlas.");
         return String.join("\n", lineas);
     }

@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import type { Bloque, Sistema } from '@/lib/sistema/tipos';
+import { valoresDelFormularioNuevo } from '@/lib/sistema/valoresDeArranque';
 import { guardarRegistro } from '@/stores/accionesDelEditor';
 import { Icon } from '../Icon';
 import { CampoDeFormulario } from './CampoDeFormulario';
@@ -8,6 +9,7 @@ import { enfocarPrimerError, leerValores } from './leerFormulario';
 export function FormularioEnLinea({ bloque, sistema }: { bloque: Bloque; sistema: Sistema }) {
   const formulario = useRef<HTMLFormElement>(null);
   const [errores, setErrores] = useState<Record<string, string>>({});
+  const deArranque = valoresDelFormularioNuevo(bloque);
 
   const guardar = (evento: FormEvent<HTMLFormElement>) => {
     evento.preventDefault();
@@ -28,7 +30,7 @@ export function FormularioEnLinea({ bloque, sistema }: { bloque: Bloque; sistema
           key={campo.key}
           sistema={sistema}
           campo={campo}
-          valor=""
+          valor={deArranque[campo.key] ?? ''}
           prefijo={bloque.id}
           error={errores[campo.key]}
         />

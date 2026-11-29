@@ -81,7 +81,7 @@ public final class TallerDePrueba {
         NegocioRepository negocioRepository = mock(NegocioRepository.class);
         lenient().when(negocioRepository.obtenerIdDelUsuario(USUARIO_ID)).thenReturn(NEGOCIO_ID);
         return new ConversarEnTaller(negocioRepository, tallerIaPort, consumoSamiRepository, SamiPruebas.catalogoReal(),
-                kitsRubro, controlPlanService, clock, limiteDiario, limiteDiarioFotos);
+                kitsRubro, SamiPruebas.codigosReales(), controlPlanService, clock, limiteDiario, limiteDiarioFotos);
     }
 
     /** Un turno del usuario {@link #USUARIO_ID}, con su respuesta leída como objetos del dominio. */

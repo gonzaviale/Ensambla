@@ -1,5 +1,6 @@
 package com.ensambla.backend.domain.useCase.sami.conversarEnTaller;
 
+import com.ensambla.backend.domain.model.catalogo.CodigosDeProductos;
 import com.ensambla.backend.domain.exception.BusinessRuleException;
 import com.ensambla.backend.domain.model.common.ZonaNegocio;
 import com.ensambla.backend.domain.model.negocio.NegocioId;
@@ -85,8 +86,9 @@ public class ConversarEnTaller {
 
     public ConversarEnTaller(NegocioRepository negocioRepository, TallerIaPort tallerIaPort,
                              ConsumoSamiRepository consumoSamiRepository, CatalogoComponentes catalogoComponentes,
-                             KitsRubro kitsRubro, ControlPlanService controlPlanService, Clock clock,
-                             int limiteDiario, int limiteDiarioFotos) {
+                             KitsRubro kitsRubro, CodigosDeProductos codigosDeProductos,
+                             ControlPlanService controlPlanService, Clock clock, int limiteDiario,
+                             int limiteDiarioFotos) {
         this.negocioRepository = negocioRepository;
         this.tallerIaPort = tallerIaPort;
         this.consumoSamiRepository = consumoSamiRepository;
@@ -94,7 +96,7 @@ public class ConversarEnTaller {
         this.clock = clock;
         this.limiteDiario = limiteDiario;
         this.limiteDiarioFotos = limiteDiarioFotos;
-        this.herramientas = new RepertorioDeHerramientas(catalogoComponentes, kitsRubro);
+        this.herramientas = new RepertorioDeHerramientas(catalogoComponentes, kitsRubro, codigosDeProductos);
         this.detectorDeRubro = new DetectorDeRubro(kitsRubro);
         this.redaccion = new RedaccionDelTurno(herramientas);
     }

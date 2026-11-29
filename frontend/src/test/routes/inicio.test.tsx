@@ -327,7 +327,7 @@ async function cuandoSeAbreLaVistaPreviaDeLaPlantillaDeNegocio() {
 
 async function cuandoSeEmpiezaConEntradasYSalidas() {
   const modal = await screen.findByRole('dialog');
-  await user.click(within(modal).getByLabelText(/Entradas y salidas/));
+  await user.click(within(modal).getByLabelText(/Salidas de mercadería/));
   await user.click(within(modal).getByRole('button', { name: /Empezar con este conjunto/ }));
 }
 

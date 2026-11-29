@@ -1,4 +1,5 @@
 import { clone, findBlock, upsertRow } from '@/lib/sistema/core';
+import { valoresDelFormularioNuevo } from '@/lib/sistema/valoresDeArranque';
 import type { Bloque, Campo, ErroresFila, Fila, Sistema, Valor } from '@/lib/sistema/tipos';
 import type { BorradorProductoInventario } from '@/types/escaneo';
 import { codigoGtin, mismoGtin } from './codigo';
@@ -11,13 +12,16 @@ export function prepararProducto(
   codigo: string,
   producto?: Fila,
 ): BorradorProductoInventario {
-  const valores = producto
-    ? { ...producto }
-    : Object.fromEntries(
-        inventario.fields.map((campo) => [campo.key, campo.type === 'checkbox' ? false : '']),
-      );
+  const valores = producto ? { ...producto } : productoEnBlanco(inventario);
   return { productoId: producto?.id ?? null, codigo, valores, originales: { ...valores } };
 }
+
+const productoEnBlanco = (inventario: Bloque) => ({
+  ...Object.fromEntries(
+    inventario.fields.map((campo) => [campo.key, campo.type === 'checkbox' ? false : '']),
+  ),
+  ...valoresDelFormularioNuevo(inventario),
+});
 
 function comparable(campo: Campo, valor: Valor) {
   if (campo.type === 'checkbox') return Boolean(valor);

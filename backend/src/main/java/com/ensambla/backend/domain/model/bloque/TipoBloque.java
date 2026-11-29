@@ -17,7 +17,7 @@ public enum TipoBloque {
     RESUMEN("Resumen", ColorBloque.PETROLEO, false, null, ColumnasFijas::ninguna),
     FORMULARIO("Formulario", ColorBloque.CELESTE, false, null, ColumnasFijas::ninguna),
     NOTA("Nota", ColorBloque.AMARILLO, false, null, ColumnasFijas::ninguna),
-    ENTRADAS("Entradas", ColorBloque.CELESTE, false, (short) 1, ColumnasFijas::deMovimientos),
+    ENTRADAS("Entradas", ColorBloque.CELESTE, true, (short) 1, ColumnasFijas::deEntradas),
     SALIDAS("Salidas", ColorBloque.CORAL, false, (short) -1, ColumnasFijas::deMovimientos);
 
     private final String nombreInicial;

@@ -12,6 +12,7 @@ import com.ensambla.backend.domain.repository.campo.CampoRepository;
 import com.ensambla.backend.domain.repository.procesamiento.ProcesamientoRepository;
 import com.ensambla.backend.domain.repository.registro.RegistroRepository;
 import com.ensambla.backend.domain.repository.sami.ConsumoSamiRepository;
+import com.ensambla.backend.domain.repository.sistema.SistemaRepository;
 import com.ensambla.backend.domain.repository.whatsapp.PropuestaWhatsappRepository;
 import com.ensambla.backend.domain.service.plan.ControlPlanService;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +31,7 @@ final class ArmadoDelDespacho {
     private final CampoRepository campoRepository;
     private final BloqueRepository bloqueRepository;
     private final RegistroRepository registroRepository;
+    private final SistemaRepository sistemaRepository;
     private final ControlPlanService controlPlanService;
     private final ConsumoSamiRepository consumoSamiRepository;
     private final InterpreteRegistrosIaPort interpreteIa;
@@ -96,7 +98,12 @@ final class ArmadoDelDespacho {
         VinculosDeLaPropuesta vinculos = new VinculosDeLaPropuesta(campoRepository, registroRepository,
                 controlPlanService);
         return new GuardadoDePropuesta(bloqueRepository, campoRepository, registroRepository, controlPlanService,
-                propuestas, vinculos, new StockDeLaPropuesta(campoRepository, registroRepository));
+                propuestas, vinculos, new StockDeLaPropuesta(campoRepository, registroRepository), ingresos());
+    }
+
+    private IngresosDeLaPropuesta ingresos() {
+        return new IngresosDeLaPropuesta(bloqueRepository, campoRepository, registroRepository, sistemaRepository,
+                controlPlanService);
     }
 
     private ElegirTabla elegirTabla(ReaccionAUnaPropuesta sinListaPendiente) {
