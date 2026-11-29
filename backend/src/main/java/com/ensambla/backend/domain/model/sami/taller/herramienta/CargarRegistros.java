@@ -1,5 +1,6 @@
 package com.ensambla.backend.domain.model.sami.taller.herramienta;
 
+import com.ensambla.backend.domain.model.catalogo.CodigosDeProductos;
 import com.ensambla.backend.domain.model.sami.taller.AccionTaller;
 import com.ensambla.backend.domain.model.sami.taller.ArgumentosDeHerramienta;
 import com.ensambla.backend.domain.model.sami.taller.CatalogoTaller;
@@ -11,16 +12,27 @@ import com.ensambla.backend.domain.model.sami.taller.TurnoDelTaller;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
-/** {@code cargar_registros}: registros reales (leídos de una foto, por ejemplo) que se suman a los que haya. */
+/**
+ * {@code cargar_registros}: registros reales (leídos de una foto, por ejemplo) que se suman a los que haya. A los
+ * productos del stock cuyo código de barras Ensambla conoce se lo completa.
+ */
 public final class CargarRegistros extends HerramientaSobreElSistema {
 
     private static final Logger log = LoggerFactory.getLogger(CargarRegistros.class);
 
-    CargarRegistros() {
+    private static final String TIPO_STOCK = "inventory";
+    private static final String CAMPO_CODIGO = "Código de barras";
+
+    private final CodigosDeProductos codigos;
+
+    CargarRegistros(CodigosDeProductos codigos) {
         super(HerramientaTaller.CARGAR_REGISTROS);
+        this.codigos = codigos;
     }
 
     @Override
@@ -46,8 +58,28 @@ public final class CargarRegistros extends HerramientaSobreElSistema {
                 .filter(filas -> !filas.isEmpty())
                 .map(filas -> AccionTaller.de(herramienta())
                         .con("pieza", pieza.referencia())
-                        .con("filas", filas)
+                        .con("filas", conSusCodigos(pieza, filas))
                         .armar());
+    }
+
+    private List<Map<String, Object>> conSusCodigos(PiezaTaller pieza, List<Map<String, Object>> filas) {
+        if (!llevaCodigos(pieza)) {
+            return filas;
+        }
+        String campoDelNombre = pieza.listaDeCampos().etiquetaDelPrimero().orElseThrow();
+        return filas.stream().map(fila -> conSuCodigo(fila, campoDelNombre)).toList();
+    }
+
+    private static boolean llevaCodigos(PiezaTaller pieza) {
+        return TIPO_STOCK.equals(pieza.tipo()) && pieza.listaDeCampos().campoDe(CAMPO_CODIGO).isPresent();
+    }
+
+    /** Un código que ya vino en la fila se respeta. */
+    private Map<String, Object> conSuCodigo(Map<String, Object> fila, String campoDelNombre) {
+        Map<String, Object> completa = new LinkedHashMap<>(fila);
+        codigos.codigoDe(String.valueOf(fila.get(campoDelNombre)))
+                .ifPresent(codigo -> completa.putIfAbsent(CAMPO_CODIGO, codigo));
+        return completa;
     }
 
     /** Las filas pedidas que no llegaron a cargarse se cuentan (y se loguean) para que Sami no diga que cargó todo. */

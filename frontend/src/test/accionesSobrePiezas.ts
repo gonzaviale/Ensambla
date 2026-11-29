@@ -95,7 +95,12 @@ export const cuandoSeCopiaConOtroNombre = () => {
 export const entoncesElResumenTraeNombreDistribucionYPiezas = () => {
   expect(resumen.nombre).toBe(taller.sistema.name);
   expect(resumen.distribucion).toBe('mosaic');
-  expect(resumen.piezas.map((item) => item.tipo)).toEqual(['inventory', 'sales', 'clients']);
+  expect(resumen.piezas.map((item) => item.tipo)).toEqual([
+    'inventory',
+    'sales',
+    'clients',
+    'entries',
+  ]);
   expect(resumen.piezas[0]?.id).toBe(piezaDelTipo('inventory').id);
   expect(resumen.piezas[0]?.campos[0]).toEqual({ etiqueta: 'Producto', tipo: 'text' });
 };
@@ -129,8 +134,8 @@ export const entoncesLaPrimeraVentaViajaConSusDatosYSuClienta = () => {
 
 export const entoncesLosProductosSumadosAlVincularViajanSinStock = () => {
   expect(piezaResumida('inventory')?.registros.map((registro) => registro.datos)).toEqual([
-    { Producto: 'Yerba', Cantidad: 0 },
-    { Producto: 'Fideos', Cantidad: 0 },
+    { Producto: 'Yerba', Cantidad: 0, 'Controlar stock': true },
+    { Producto: 'Fideos', Cantidad: 0, 'Controlar stock': true },
   ]);
 };
 

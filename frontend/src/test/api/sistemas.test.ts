@@ -43,7 +43,7 @@ describe('API de sistemas', () => {
 
     await cuandoSeGuardaUnKioscoYSeLoRenombra();
 
-    entoncesLaPrimeraSeccionTieneTresBloques();
+    entoncesLaPrimeraSeccionTieneCuatroBloques();
   });
 
   it('cada cuenta ve solo sus sistemas', async () => {
@@ -228,8 +228,8 @@ function entoncesHayUnSoloSistemaLlamado(nombre: string) {
   expect(lista[0]?.name).toBe(nombre);
 }
 
-function entoncesLaPrimeraSeccionTieneTresBloques() {
-  expect(lista[0]?.sections[0]?.blocks).toHaveLength(3);
+function entoncesLaPrimeraSeccionTieneCuatroBloques() {
+  expect(lista[0]?.sections[0]?.blocks).toHaveLength(4);
 }
 
 function entoncesLaOtraCuentaNoVeNingunSistema() {

@@ -46,7 +46,7 @@ describe('el editor: una sola sección con todo a mano', () => {
     expect(screen.getByText('Tus piezas')).toBeVisible();
     expect(screen.queryByRole('complementary', { name: /Personalizar/ })).toBeNull();
     expect(document.querySelectorAll('.library-item')).toHaveLength(10);
-    expect(document.querySelectorAll('.block')).toHaveLength(3);
+    expect(document.querySelectorAll('.block')).toHaveLength(4);
     expect(screen.getByText(/Estás viendo datos de ejemplo/)).toBeVisible();
   });
 
@@ -58,7 +58,7 @@ describe('el editor: una sola sección con todo a mano', () => {
     const cierre = await screen.findByRole('region', { name: /quedó armado/ });
     expect(within(cierre).getByText(`«${sistema.name}» quedó armado.`)).toBeVisible();
     expect(
-      within(cierre).getByText(/Quedaron 3 tablas: .+ Ya podés empezar a usarlo\./),
+      within(cierre).getByText(/Quedaron 4 tablas: .+ Ya podés empezar a usarlo\./),
     ).toBeVisible();
 
     await user.click(within(cierre).getByRole('button', { name: 'Cerrar aviso' }));
@@ -112,7 +112,7 @@ describe('el editor: una sola sección con todo a mano', () => {
     await abrirEditor(sistema, 'usar');
     useSistemaStore.setState({ listo: true });
 
-    expect(await screen.findByText(/Quedaron 5 tablas: .+, .+, .+ y 2 más\./)).toBeVisible();
+    expect(await screen.findByText(/Quedaron 6 tablas: .+, .+, .+ y 3 más\./)).toBeVisible();
   });
 
   describe('la tabla a pantalla completa', () => {
@@ -294,11 +294,11 @@ describe('el editor: una sola sección con todo a mano', () => {
 
     expect(await screen.findByText('Guardando…')).toBeVisible();
     await waitFor(
-      () => expect(estado.sistemas.get(usuario.email)?.[0]?.sections[0]?.blocks).toHaveLength(4),
+      () => expect(estado.sistemas.get(usuario.email)?.[0]?.sections[0]?.blocks).toHaveLength(5),
       ESPERA,
     );
     await screen.findByText('Guardado', {}, ESPERA);
-    expect(sistema.sections[0]?.blocks).toHaveLength(3);
+    expect(sistema.sections[0]?.blocks).toHaveLength(4);
   });
 });
 
@@ -313,7 +313,7 @@ describe('bloques', () => {
     expect(screen.getByLabelText('Personalizar Gastos')).toBeVisible();
 
     await user.click(screen.getByRole('button', { name: 'Deshacer el último cambio' }));
-    expect(activo().sections[0]?.blocks).toHaveLength(3);
+    expect(activo().sections[0]?.blocks).toHaveLength(4);
     await verifyToastAsync('Cambio deshecho.');
   });
 
@@ -325,7 +325,7 @@ describe('bloques', () => {
     expect(activo().sections[0]?.blocks.at(-1)?.type).toBe('note');
 
     await user.keyboard('{Control>}z{/Control}');
-    expect(activo().sections[0]?.blocks).toHaveLength(3);
+    expect(activo().sections[0]?.blocks).toHaveLength(4);
   });
 
   it('busca en la biblioteca', async () => {
@@ -661,7 +661,7 @@ describe('campos y pestañas', () => {
       })[0] as HTMLElement,
     );
     expect(activo().sections.map((seccion) => seccion.name)).toEqual(['Vista general']);
-    expect(activo().sections[0]?.blocks).toHaveLength(5);
+    expect(activo().sections[0]?.blocks).toHaveLength(6);
   });
 
   it('el selector de bloques ofrece todo el catálogo', async () => {

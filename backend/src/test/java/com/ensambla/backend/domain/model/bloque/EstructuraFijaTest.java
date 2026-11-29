@@ -33,13 +33,13 @@ class EstructuraFijaTest {
     private Bloque stock;
 
     @Test
-    @DisplayName("Un negocio vacío recibe Stock, Clientes, Ventas y Gastos en la primera pestaña")
-    void unNegocioVacioRecibeLasCuatroSeccionesObligatoriasEnLaPrimeraPestana() {
+    @DisplayName("Un negocio vacío recibe Stock, Clientes, Ventas, Gastos y Entradas en la primera pestaña")
+    void unNegocioVacioRecibeLasCincoSeccionesObligatoriasEnLaPrimeraPestana() {
         dadoUnNegocioVacio();
 
         cuandoSeCompleta();
 
-        entoncesTieneLasCuatroSeccionesEnLaPrimeraPestana();
+        entoncesTieneLasCincoSeccionesEnLaPrimeraPestana();
     }
 
     @Test
@@ -282,9 +282,10 @@ class EstructuraFijaTest {
                 .posicion((short) ventas.getCampos().size()).build();
     }
 
-    private void entoncesTieneLasCuatroSeccionesEnLaPrimeraPestana() {
+    private void entoncesTieneLasCincoSeccionesEnLaPrimeraPestana() {
         assertThat(completo.proyecto().getBloques()).extracting(Bloque::getTipo)
-                .containsExactly(TipoBloque.INVENTARIO, TipoBloque.CLIENTES, TipoBloque.VENTAS, TipoBloque.GASTOS);
+                .containsExactly(TipoBloque.INVENTARIO, TipoBloque.CLIENTES, TipoBloque.VENTAS, TipoBloque.GASTOS,
+                        TipoBloque.ENTRADAS);
         assertThat(completo.proyecto().getBloques()).extracting(Bloque::getSeccionId)
                 .containsOnly(sistema.secciones().get(0).getId());
     }
@@ -294,7 +295,7 @@ class EstructuraFijaTest {
     }
 
     private void entoncesCadaSeccionNuevaTieneUnaListaDeFilasVacia() {
-        assertThat(completo.registrosPorBloque()).hasSize(4).allSatisfy((id, filas) -> assertThat(filas).isEmpty());
+        assertThat(completo.registrosPorBloque()).hasSize(5).allSatisfy((id, filas) -> assertThat(filas).isEmpty());
     }
 
     private void entoncesLaSeccionDeStockTieneSusNueveColumnas() {
@@ -309,7 +310,7 @@ class EstructuraFijaTest {
     }
 
     private void entoncesSigueTeniendoLosMismosBloquesYColumnas() {
-        assertThat(completo.proyecto().getBloques()).hasSize(4);
+        assertThat(completo.proyecto().getBloques()).hasSize(5);
         assertThat(laSeccionDe(completo, TipoBloque.INVENTARIO).getCampos()).hasSize(9);
     }
 

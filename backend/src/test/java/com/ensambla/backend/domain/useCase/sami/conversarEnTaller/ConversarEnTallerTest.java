@@ -829,7 +829,8 @@ class ConversarEnTallerTest {
         when(negocioRepository.obtenerIdDelUsuario(usuarioSinNegocio))
                 .thenThrow(new ResourceNotFoundException("Sin negocio"));
         conversacionSinNegocio = new ConversarEnTaller(negocioRepository, tallerIaPort, consumoSamiRepository,
-                SamiPruebas.catalogoReal(), SamiPruebas.kitsReales(), controlPlanService, Clock.systemUTC(), LIMITE,
+                SamiPruebas.catalogoReal(), SamiPruebas.kitsReales(), SamiPruebas.codigosReales(), controlPlanService,
+                Clock.systemUTC(), LIMITE,
                 TallerDePrueba.LIMITE_DIARIO_FOTOS);
         pedidoSinNegocio = new ConversarEnTallerRequest(usuarioSinNegocio, "hola",
                 new EstadoTallerItem("", "mosaic", List.of()), List.of(), null);

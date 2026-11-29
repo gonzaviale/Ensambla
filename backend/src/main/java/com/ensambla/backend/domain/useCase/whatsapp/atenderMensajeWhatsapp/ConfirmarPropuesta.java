@@ -17,7 +17,7 @@ final class ConfirmarPropuesta implements ReaccionAUnaPropuesta {
     public void ante(PropuestaWhatsapp propuesta, Atencion atencion) {
         ResultadoDelGuardado guardado = guardarEnUnaTransaccion(propuesta, atencion);
         conversacion.responder(atencion, TextosWhatsapp.guardado(guardado.nuevas(), guardado.actualizadas(),
-                guardado.tabla(), guardado.sumados(), guardado.stock()));
+                guardado.tabla(), guardado.sumados(), guardado.stock(), guardado.entradas()));
     }
 
     private ResultadoDelGuardado guardarEnUnaTransaccion(PropuestaWhatsapp propuesta, Atencion atencion) {

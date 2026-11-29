@@ -1,6 +1,7 @@
 package com.ensambla.backend.domain.useCase.whatsapp.atenderMensajeWhatsapp;
 
 import com.ensambla.backend.domain.exception.BusinessRuleException;
+import com.ensambla.backend.domain.model.bloque.ArranqueDeProducto;
 import com.ensambla.backend.domain.model.bloque.BloqueId;
 import com.ensambla.backend.domain.model.campo.Campo;
 import com.ensambla.backend.domain.model.negocio.NegocioId;
@@ -88,6 +89,7 @@ final class VinculosDeLaPropuesta {
         BloqueId bloqueId = BloqueId.de(vinculo.bloqueId());
         List<Campo> campos = camposDe(bloqueId, negocioId);
         Map<String, String> valores = valoresIniciales(campos);
+        ArranqueDeProducto.para(campos).forEach(valores::putIfAbsent);
         valores.put(campoQueNombra(campos).getId().toString(), vinculo.nombre());
         Map<String, Object> validos = ValidacionDeFilas.validar(campos,
                 new FilaPropuesta(valores, Set.of()).tipados(campos));

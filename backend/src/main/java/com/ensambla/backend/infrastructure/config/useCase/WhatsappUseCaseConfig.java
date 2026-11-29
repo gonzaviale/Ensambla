@@ -17,6 +17,7 @@ import com.ensambla.backend.domain.repository.whatsapp.MensajeWhatsappRepository
 import com.ensambla.backend.domain.repository.whatsapp.PropuestaWhatsappRepository;
 import com.ensambla.backend.domain.repository.whatsapp.VerificacionWhatsappRepository;
 import com.ensambla.backend.domain.repository.whatsapp.VinculoWhatsappRepository;
+import com.ensambla.backend.domain.repository.sistema.SistemaRepository;
 import com.ensambla.backend.domain.service.plan.ControlPlanService;
 import com.ensambla.backend.domain.service.whatsapp.VinculacionWhatsappService;
 import com.ensambla.backend.domain.useCase.whatsapp.atenderMensajeWhatsapp.AtenderMensajeWhatsapp;
@@ -142,6 +143,7 @@ public class WhatsappUseCaseConfig {
             CampoRepository campoRepository,
             BloqueRepository bloqueRepository,
             RegistroRepository registroRepository,
+            SistemaRepository sistemaRepository,
             ControlPlanService controlPlanService,
             ConsumoSamiRepository consumoSamiRepository,
             InterpreteRegistrosIaPort interpreteIa,
@@ -163,6 +165,7 @@ public class WhatsappUseCaseConfig {
                 campoRepository,
                 bloqueRepository,
                 registroRepository,
+                sistemaRepository,
                 controlPlanService,
                 consumoSamiRepository,
                 interpreteIa,

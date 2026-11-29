@@ -1,6 +1,7 @@
 package com.ensambla.backend.domain.useCase.whatsapp.atenderMensajeWhatsapp;
 
 import com.ensambla.backend.domain.exception.BusinessRuleException;
+import com.ensambla.backend.domain.model.bloque.ArranqueDeProducto;
 import com.ensambla.backend.domain.model.bloque.Bloque;
 import com.ensambla.backend.domain.model.bloque.BloqueId;
 import com.ensambla.backend.domain.model.campo.Campo;
@@ -15,6 +16,7 @@ import com.ensambla.backend.domain.repository.bloque.BloqueRepository;
 import com.ensambla.backend.domain.repository.campo.CampoRepository;
 import com.ensambla.backend.domain.repository.registro.RegistroRepository;
 import com.ensambla.backend.domain.service.plan.ControlPlanService;
+import com.ensambla.backend.domain.useCase.whatsapp.atenderMensajeWhatsapp.IngresosDeLaPropuesta.ProductoGuardado;
 import lombok.RequiredArgsConstructor;
 
 import java.time.OffsetDateTime;
@@ -27,7 +29,8 @@ import java.util.stream.IntStream;
 /**
  * Guarda una carga confirmada: las filas que nombran algo que ya existía lo actualizan; el resto se suma al final de
  * la tabla. Antes se suman los productos o clientes nuevos que nombran sus vínculos y, si la tabla es de movimientos,
- * después se mueve el stock de cada producto.
+ * después se mueve el stock de cada producto. Si la carga le suma unidades a un stock, quedan anotadas en sus
+ * entradas.
  */
 @RequiredArgsConstructor
 final class GuardadoDePropuesta {
@@ -39,6 +42,7 @@ final class GuardadoDePropuesta {
     private final PropuestasDelChat propuestas;
     private final VinculosDeLaPropuesta vinculos;
     private final StockDeLaPropuesta stock;
+    private final IngresosDeLaPropuesta ingresos;
 
     /** La tabla donde se guarda, con lo que hace falta para armar cada fila. */
     private record Tabla(Bloque bloque, List<Campo> campos, Vinculados vinculados, NegocioId negocioId,
@@ -46,23 +50,23 @@ final class GuardadoDePropuesta {
     }
 
     /** Las filas ya validadas: las que se suman y las filas existentes que se actualizaron. */
-    private record Filas(List<Map<String, Object>> nuevas, List<Registro> actualizadas) {
+    private record Filas(List<Map<String, Object>> nuevas, List<ProductoGuardado> actualizadas) {
     }
 
     ResultadoDelGuardado guardar(PropuestaWhatsapp propuesta, NegocioId negocioId, OffsetDateTime ahora) {
         propuesta.exigirPendiente();
         Bloque bloque = obtenerBloque(propuesta.getBloqueId(), negocioId);
+        ingresos.prepararPara(bloque, negocioId, ahora);
         List<Campo> campos = obtenerCampos(bloque, negocioId);
         Vinculados vinculados = vinculos.vincularTodo(propuesta.getFilas(), negocioId, ahora);
         Tabla tabla = new Tabla(bloque, campos, vinculados, negocioId, ahora);
         Filas filas = armarFilas(propuesta.getFilas(), tabla);
-        guardarFilas(filas, tabla);
-        return confirmar(propuesta, filas, tabla);
+        return confirmar(propuesta, filas, guardarFilas(filas, tabla), tabla);
     }
 
     private Filas armarFilas(List<FilaPropuesta> propuestas, Tabla tabla) {
         List<Map<String, Object>> nuevas = new ArrayList<>();
-        List<Registro> actualizadas = new ArrayList<>();
+        List<ProductoGuardado> actualizadas = new ArrayList<>();
         for (FilaPropuesta fila : propuestas) {
             existente(fila, tabla.bloque().getId(), tabla.negocioId()).ifPresentOrElse(
                     registro -> actualizadas.add(actualizar(registro, fila, tabla)),
@@ -71,31 +75,37 @@ final class GuardadoDePropuesta {
         return new Filas(nuevas, actualizadas);
     }
 
-    private Registro actualizar(Registro registro, FilaPropuesta fila, Tabla tabla) {
+    private ProductoGuardado actualizar(Registro registro, FilaPropuesta fila, Tabla tabla) {
+        Map<String, Object> antes = registro.getValores();
         Map<String, Object> cambios = tabla.vinculados().ponerIds(fila,
                 fila.cambiosTipados(tabla.campos(), registro.getValores()));
         registro.reemplazarValores(
                 ValidacionDeFilas.validar(tabla.campos(), registro.combinarCon(cambios)), tabla.ahora());
-        return registro;
+        return new ProductoGuardado(registro, antes);
     }
 
     private Map<String, Object> armarNueva(FilaPropuesta fila, Tabla tabla) {
+        FilaPropuesta completa = fila.completadaCon(ArranqueDeProducto.para(tabla.campos()));
         return ValidacionDeFilas.validar(tabla.campos(),
-                tabla.vinculados().ponerIds(fila, fila.tipados(tabla.campos())));
+                tabla.vinculados().ponerIds(fila, completa.tipados(tabla.campos())));
     }
 
-    private void guardarFilas(Filas filas, Tabla tabla) {
-        guardarNuevas(filas.nuevas(), tabla);
-        guardarActualizadas(filas.actualizadas());
+    /** @return todo lo guardado, con lo que cada fila tenía antes */
+    private List<ProductoGuardado> guardarFilas(Filas filas, Tabla tabla) {
+        List<ProductoGuardado> guardados = new ArrayList<>(filas.actualizadas());
+        guardarNuevas(filas.nuevas(), tabla)
+                .forEach(registro -> guardados.add(new ProductoGuardado(registro, Map.of())));
+        guardarActualizadas(filas.actualizadas().stream().map(ProductoGuardado::producto).toList());
+        return guardados;
     }
 
-    private void guardarNuevas(List<Map<String, Object>> nuevas, Tabla tabla) {
+    private List<Registro> guardarNuevas(List<Map<String, Object>> nuevas, Tabla tabla) {
         if (nuevas.isEmpty()) {
-            return;
+            return List.of();
         }
         controlPlanService.validarAltaRegistros(tabla.negocioId(), nuevas.size(), tabla.ahora());
         int primero = registroRepository.siguienteOrden(tabla.bloque().getId(), tabla.negocioId());
-        registroRepository.saveAll(IntStream.range(0, nuevas.size())
+        return registroRepository.saveAll(IntStream.range(0, nuevas.size())
                 .mapToObj(i -> Registro.deWhatsapp(tabla.negocioId(), tabla.bloque().getId(), nuevas.get(i),
                         primero + i, tabla.ahora()))
                 .toList());
@@ -107,13 +117,16 @@ final class GuardadoDePropuesta {
         }
     }
 
-    private ResultadoDelGuardado confirmar(PropuestaWhatsapp propuesta, Filas filas, Tabla tabla) {
+    private ResultadoDelGuardado confirmar(PropuestaWhatsapp propuesta, Filas filas, List<ProductoGuardado> guardados,
+                                           Tabla tabla) {
+        Optional<String> entradas = ingresos.anotar(tabla.bloque(), tabla.campos(), guardados, tabla.negocioId(),
+                tabla.ahora());
         List<MovimientoDeStock> movimientos = stock.mover(tabla.bloque(), tabla.campos(), filas.nuevas(),
                 tabla.negocioId(), tabla.ahora());
         propuesta.confirmar(tabla.ahora());
         propuestas.guardar(propuesta);
         return new ResultadoDelGuardado(tabla.bloque().getNombre(), filas.nuevas().size(),
-                filas.actualizadas().size(), tabla.vinculados().sumados(), movimientos);
+                filas.actualizadas().size(), tabla.vinculados().sumados(), movimientos, entradas);
     }
 
     /** La fila que la propuesta iba a actualizar, si todavía está en esa tabla; si se borró, se agrega como nueva. */

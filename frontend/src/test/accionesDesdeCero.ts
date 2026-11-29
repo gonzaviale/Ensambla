@@ -83,7 +83,14 @@ export const entoncesLasVelasSonUnInventarioConElAromaAlFinal = () => {
 
 export const entoncesLasVelasTienenSoloElEjemploDeSami = () => {
   expect(piezaLlamada('Velas').rows.map(sinId)).toEqual([
-    { __example: true, name: 'Vela de lavanda', quantity: 12, price: 6500, aroma: 'Lavanda' },
+    {
+      __example: true,
+      name: 'Vela de lavanda',
+      quantity: 12,
+      price: 6500,
+      aroma: 'Lavanda',
+      stockControl: true,
+    },
   ]);
 };
 
@@ -265,6 +272,7 @@ export const entoncesElPrimerProductoQuedaConCadaValorEnSuTipo = () => {
     name: 'Vela lavanda',
     quantity: 8,
     price: 6500.5,
+    stockControl: true,
   });
 };
 
