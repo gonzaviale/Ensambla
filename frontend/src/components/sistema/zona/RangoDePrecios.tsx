@@ -25,11 +25,13 @@ export function RangoDePrecios({ minimo, promedio, maximo, mio }: Props) {
   const lugar = (valor: number) => `${porcentaje(valor)}%`;
   const corteBajo = porcentaje(enLineaDesde);
   const corteAlto = porcentaje(enLineaHasta);
-  const [lugarMinimo, lugarPromedio, lugarMaximo] = [minimo, promedio, maximo].map(porcentaje);
+  const lugarMinimo = porcentaje(minimo);
+  const lugarPromedio = porcentaje(promedio);
+  const lugarMaximo = porcentaje(maximo);
   const etiquetas = lugaresDeEtiquetas([lugarMinimo, lugarPromedio, lugarMaximo]);
-  const promedioArriba = Math.abs((etiquetas[1] ?? 0) - (lugarPromedio ?? 0)) > TOLERANCIA;
+  const promedioArriba = Math.abs(etiquetas[1] - lugarPromedio) > TOLERANCIA;
   const [bajoMinimo, bajoMaximo] = promedioArriba
-    ? lugaresSinPromedio(lugarMinimo ?? 0, lugarMaximo ?? 0)
+    ? lugaresSinPromedio(lugarMinimo, lugarMaximo)
     : [etiquetas[0], etiquetas[2]];
   const lugarDelMinimo = promedioArriba ? lugarMinimo : bajoMinimo;
 
@@ -63,11 +65,13 @@ export function RangoDePrecios({ minimo, promedio, maximo, mio }: Props) {
 const SEPARACION_MINIMA = 12;
 const BORDE_MINIMO = 5;
 
+type TresLugares = [minimo: number, promedio: number, maximo: number];
+
 // Las etiquetas siguen a sus marcas, pero se abren entre sí cuando la zona queda muy apretada en la barra.
-function lugaresDeEtiquetas([minimo, promedio, maximo]: number[]) {
-  const primera = Math.max(minimo ?? 0, BORDE_MINIMO);
-  const segunda = Math.max(promedio ?? 0, primera + SEPARACION_MINIMA);
-  const tercera = Math.max(maximo ?? 0, segunda + SEPARACION_MINIMA);
+function lugaresDeEtiquetas([minimo, promedio, maximo]: TresLugares): TresLugares {
+  const primera = Math.max(minimo, BORDE_MINIMO);
+  const segunda = Math.max(promedio, primera + SEPARACION_MINIMA);
+  const tercera = Math.max(maximo, segunda + SEPARACION_MINIMA);
   const sobra = Math.max(0, tercera - (100 - BORDE_MINIMO));
   return [primera - sobra, segunda - sobra, tercera - sobra];
 }
@@ -75,7 +79,7 @@ function lugaresDeEtiquetas([minimo, promedio, maximo]: number[]) {
 // Cuánto puede alejarse la etiqueta de su marca antes de pasarla arriba de la barra, donde no se mezcla con los demás números.
 const TOLERANCIA = 1.5;
 
-function lugaresSinPromedio(minimo: number, maximo: number) {
+function lugaresSinPromedio(minimo: number, maximo: number): [number, number] {
   const primera = Math.max(minimo, BORDE_MINIMO);
   const segunda = Math.max(maximo, primera + SEPARACION_MINIMA);
   const sobra = Math.max(0, segunda - (100 - BORDE_MINIMO));
