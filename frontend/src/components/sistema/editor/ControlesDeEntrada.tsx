@@ -1,5 +1,6 @@
 import type { ChangeEvent } from 'react';
 import { findBlock } from '@/lib/sistema/core';
+import { ComboboxDeVinculo } from './ComboboxDeVinculo';
 import type { ControlProps } from './tiposDeControl';
 
 type Cambio = ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>;
@@ -36,21 +37,15 @@ export function ControlDeSeleccion(props: ControlProps) {
 
 export function ControlDeVinculo(props: ControlProps) {
   const objetivo = findBlock(props.sistema, props.campo.target);
-  const hayDatos = Boolean(objetivo?.rows.length);
-  return (
-    <select {...atributosComunes(props)} {...atributosDeValor(props)}>
-      <option value="">
-        {hayDatos
-          ? `Elegir ${objetivo?.name.toLowerCase()}…`
-          : 'Primero cargá datos en el bloque vinculado'}
-      </option>
-      {(objetivo?.rows ?? []).map((fila) => (
-        <option key={fila.id} value={fila.id}>
-          {String(fila[objetivo?.fields[0]?.key ?? ''] ?? '')}
-        </option>
-      ))}
-    </select>
-  );
+  const clave = objetivo?.fields[0]?.key ?? '';
+  const opciones = (objetivo?.rows ?? []).map((fila) => ({
+    id: fila.id,
+    texto: String(fila[clave] ?? ''),
+  }));
+  const ayuda = opciones.length
+    ? `Buscar ${objetivo?.name.toLowerCase()}…`
+    : 'Primero cargá datos en el bloque vinculado';
+  return <ComboboxDeVinculo {...props} opciones={opciones} ayuda={ayuda} />;
 }
 
 export function ControlDeTextoLargo(props: ControlProps) {
@@ -94,13 +89,21 @@ function ControlDeEntrada({
   );
 }
 
-export const ControlDeTexto = (props: ControlProps) => <ControlDeEntrada {...props} tipoHtml="text" />;
+export const ControlDeTexto = (props: ControlProps) => (
+  <ControlDeEntrada {...props} tipoHtml="text" />
+);
 export const ControlNumerico = (props: ControlProps) => (
   <ControlDeEntrada {...props} tipoHtml="number" numerica conLargoMaximo={false} />
 );
 export const ControlDeFecha = (props: ControlProps) => (
   <ControlDeEntrada {...props} tipoHtml="date" conLargoMaximo={false} />
 );
-export const ControlDeHora = (props: ControlProps) => <ControlDeEntrada {...props} tipoHtml="time" />;
-export const ControlDeCorreo = (props: ControlProps) => <ControlDeEntrada {...props} tipoHtml="email" />;
-export const ControlDeTelefono = (props: ControlProps) => <ControlDeEntrada {...props} tipoHtml="tel" />;
+export const ControlDeHora = (props: ControlProps) => (
+  <ControlDeEntrada {...props} tipoHtml="time" />
+);
+export const ControlDeCorreo = (props: ControlProps) => (
+  <ControlDeEntrada {...props} tipoHtml="email" />
+);
+export const ControlDeTelefono = (props: ControlProps) => (
+  <ControlDeEntrada {...props} tipoHtml="tel" />
+);

@@ -29,18 +29,85 @@
 /* Una sola columna: todas las secciones y todas las filas con el mismo ancho */
 .alertas-lista {
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
+  gap: 12px;
 }
 
 /* ===== Sección ===== */
 .aviso-seccion {
   display: grid;
-  gap: 12px;
+  gap: 4px;
+  border: 2px solid var(--nivel-solido);
+  border-radius: 16px;
+  background: var(--paper);
+  transition: box-shadow 0.2s ease;
+}
+.aviso-seccion[data-abierta='true'] {
+  padding-bottom: 14px;
+}
+.aviso-seccion:has(.aviso-seccion-cabeza:hover) {
+  box-shadow: 0 6px 18px rgb(0 80 106 / 14%);
+}
+.aviso-seccion-encabezado {
+  margin: 0;
 }
 .aviso-seccion-cabeza {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.aviso-seccion-cabeza:hover .aviso-seccion-flecha {
+  box-shadow: 0 4px 12px rgb(0 80 106 / 20%);
+}
+.aviso-seccion-cabeza:hover .aviso-seccion-titulo {
+  color: var(--c-estructura);
+}
+.aviso-seccion-cabeza:focus-visible {
+  outline: 3px solid var(--nivel-solido);
+  outline-offset: 3px;
+}
+.aviso-seccion-flecha {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--nivel-solido);
+  color: var(--nivel-solido-texto);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.aviso-seccion-flecha .icon {
+  width: 20px;
+  height: 20px;
+}
+.aviso-seccion[data-abierta='false'] .aviso-seccion-flecha {
+  transform: rotate(-90deg);
+}
+.aviso-seccion[data-abierta='false'] .aviso-seccion-filas {
+  display: none;
+}
+@media (max-width: 600px) {
+  .aviso-seccion-filas {
+    padding: 0 10px 0 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aviso-seccion,
+  .aviso-seccion-flecha {
+    transition: none;
+  }
 }
 .aviso-seccion-icono,
 .aviso-fila-icono {
@@ -64,9 +131,10 @@
   gap: 2px;
   min-width: 0;
 }
-.aviso-seccion-textos h2 {
+.aviso-seccion-titulo {
   margin: 0;
   font-size: 18px;
+  font-weight: 700;
   line-height: 1.25;
   color: var(--ink);
 }
@@ -93,7 +161,7 @@
   display: grid;
   gap: 10px;
   margin: 0;
-  padding: 0;
+  padding: 0 16px 0 40px;
   list-style: none;
 }
 

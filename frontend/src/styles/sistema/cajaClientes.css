@@ -75,6 +75,9 @@
   border: 1px solid #7398a6;
   border-radius: 10px;
 }
+.caja-selector-cliente > .btn {
+  margin-top: 20px;
+}
 .caja-opciones-clientes {
   display: grid;
   max-height: 200px;

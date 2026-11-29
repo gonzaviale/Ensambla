@@ -57,6 +57,9 @@
   min-height: 44px;
   line-height: 1.2;
 }
+.caja-cobro-herramientas .caja-dividir {
+  margin-top: 0;
+}
 .caja-cobro-cliente {
   overflow: hidden;
   text-overflow: ellipsis;
