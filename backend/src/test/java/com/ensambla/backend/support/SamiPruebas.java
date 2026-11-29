@@ -1,6 +1,8 @@
 package com.ensambla.backend.support;
 
 import com.ensambla.backend.domain.exception.BusinessRuleException;
+import com.ensambla.backend.domain.model.catalogo.CodigosDeProductos;
+import com.ensambla.backend.domain.model.catalogo.ProductoConCodigo;
 import com.ensambla.backend.domain.model.campo.TipoCampo;
 import com.ensambla.backend.domain.model.plantilla.EstructuraPlantilla.BloquePlantilla;
 import com.ensambla.backend.domain.model.plantilla.EstructuraPlantilla.CampoPlantilla;
@@ -60,6 +62,11 @@ public final class SamiPruebas {
     /** Los kits por rubro que usa producción. */
     public static KitsRubro kitsReales() {
         return new KitsRubro(List.of(leer("/ia/kits-rubro.json", KitRubro[].class)));
+    }
+
+    /** Los códigos de barras que usa producción. */
+    public static CodigosDeProductos codigosReales() {
+        return new CodigosDeProductos(List.of(leer("/ia/codigos-de-productos.json", ProductoConCodigo[].class)));
     }
 
     private static <T> T leer(String recurso, Class<T> tipo) {

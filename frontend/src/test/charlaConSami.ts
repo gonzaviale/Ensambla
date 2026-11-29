@@ -177,7 +177,7 @@ export const cuandoSeDeshaceLoUltimo = () => clickButton(persona(), /Deshacer lo
 export const entoncesElPrimerMensajeVaConUnSistemaVacioYLoQueEnsamblaSeVe = async () => {
   expect(await screen.findByText('Te armé las ventas y los clientes.', {}, ESPERA)).toBeVisible();
   expect(screen.getByLabelText('Nombre de tu sección')).toHaveValue('Mi sección');
-  expect(cantidadDePiezasDeLaPropuesta()).toBe(5);
+  expect(cantidadDePiezasDeLaPropuesta()).toBe(6);
   expect(pedidoNumero(0).mensaje).toBe('Tengo un almacén y vendo productos');
   expect(pedidoNumero(0).estado).toMatchObject({ nombre: 'Mi sección', piezas: [] });
   expect(pedidoNumero(0).historial.map((mensaje) => mensaje.quien)).toEqual(['sami']);
@@ -206,6 +206,7 @@ export const entoncesSamiEnsamblaLasPiezasDeLasVelas = async () => {
     'Pedidos',
     'Ventas',
     'Gastos',
+    'Entradas',
   ]);
   expect(within(await botonera()).getByText(/gastás en cera, mechas y esencias/)).toBeVisible();
 };
@@ -239,13 +240,13 @@ export const entoncesSamiSumaUnaTablaDeTurnosAMedida = async () => {
   ]);
   const sofia = pieza('Clientes').rows.find((fila) => fila.name === 'Sofía Ruiz');
   expect(turnos.rows[0]).toMatchObject({ cliente: sofia?.id, hora: '10:30' });
-  expect(cantidadDePiezasDeLaPropuesta()).toBe(5);
+  expect(cantidadDePiezasDeLaPropuesta()).toBe(6);
 };
 
 export const entoncesSamiArmaElSistemaDesdeCeroYDejaUnaPregunta = async () => {
   expect(await screen.findByText('Empecemos por tus ventas y tus clientes.', {}, ESPERA)).toBeVisible();
   expect(await screen.findByLabelText('Nombre de tu sección', {}, ESPERA)).toBeVisible();
-  expect(cantidadDePiezasDeLaPropuesta()).toBe(4);
+  expect(cantidadDePiezasDeLaPropuesta()).toBe(5);
   expect(within(await botonera()).getByText('¿Llevás stock?')).toBeVisible();
 };
 
@@ -288,6 +289,7 @@ export const entoncesElAjusteVaConElSistemaResumidoYLaCharlaReciente = async () 
     'sales',
     'clients',
     'expenses',
+    'entries',
   ]);
   expect(JSON.stringify(pedido.estado)).not.toContain('Yerba');
   expect(pedido.historial.length).toBeLessThanOrEqual(6);
@@ -297,12 +299,12 @@ export const entoncesElAjusteVaConElSistemaResumidoYLaCharlaReciente = async () 
 export const entoncesSamiSumaLosPedidosATravesDeLaOrden = async () => {
   expect(await screen.findByText('Listo, sumé los pedidos.', {}, ESPERA)).toBeVisible();
   expect(pedidos.map((pedido) => pedido.mensaje)).toEqual(['sumá pedidos']);
-  expect(cantidadDePiezasDeLaPropuesta()).toBe(5);
+  expect(cantidadDePiezasDeLaPropuesta()).toBe(6);
 };
 
 export const entoncesSamiNoSacaLosClientes = async () => {
   expect(await screen.findByText(/No puedo sacar clientes: Ensambla los necesita/, {}, ESPERA)).toBeVisible();
-  expect(cantidadDePiezasDeLaPropuesta()).toBe(4);
+  expect(cantidadDePiezasDeLaPropuesta()).toBe(5);
 };
 
 export const entoncesSamiRenombraElSistema = async () => {
@@ -326,7 +328,7 @@ export const entoncesSamiConfirmaQueVolvioAtrasYYaNoOfreceDeshacer = () => {
 
 export const entoncesLaPropuestaNoCambiaNiOfreceDeshacer = async () => {
   expect(await screen.findByText(/Cuando quieras seguimos/, {}, ESPERA)).toBeVisible();
-  expect(cantidadDePiezasDeLaPropuesta()).toBe(4);
+  expect(cantidadDePiezasDeLaPropuesta()).toBe(5);
   expect(screen.queryByRole('button', { name: /Deshacer lo último/ })).toBeNull();
 };
 

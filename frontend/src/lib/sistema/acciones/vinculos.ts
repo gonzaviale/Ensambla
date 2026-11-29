@@ -1,6 +1,7 @@
 import { CATALOG } from '../catalogo';
 import { LARGO_DE_VALOR } from '../comportamiento/ComportamientoDeCampo';
 import { allBlocks, camposDeVinculo, findBlock, id, normalize } from '../core';
+import { completarLaCarga } from '../valoresDeArranque';
 import type { Bloque, Campo, Fila, Sistema, TipoCampo, Valor } from '../tipos';
 import { estaVacio } from './argumentos';
 import { borrarElDatoDeLasFilas, datoPrincipal, esVinculo } from './piezasDelSistema';
@@ -110,7 +111,7 @@ function vinculadaPorNombre(
 }
 
 function sumarUnEjemploLlamado({ bloque, principal }: Destino, nombre: string): Fila {
-  const ejemplo: Fila = { id: id(), [principal]: nombre, __example: true };
+  const ejemplo: Fila = completarLaCarga(bloque, { id: id(), [principal]: nombre, __example: true });
   bloque.rows.push(ejemplo);
   return ejemplo;
 }
@@ -180,7 +181,7 @@ function registroRealLlamado({ bloque, principal }: Destino, nombre: string): Fi
     (fila) => !fila.__example && normalize(fila[principal]) === normalize(nombre),
   );
   if (existente) return existente;
-  const nuevo: Fila = { id: id(), [principal]: nombre };
+  const nuevo: Fila = completarLaCarga(bloque, { id: id(), [principal]: nombre });
   bloque.rows.push(nuevo);
   return nuevo;
 }

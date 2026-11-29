@@ -3,6 +3,7 @@ import {
   allBlocks,
   applyLayout,
   clearExamples,
+  makeBlock,
   makeTemplate,
   removeBlock,
   removeRow,
@@ -291,8 +292,10 @@ export const dadaHarinaConUnaEntradaDeEjemplo = (stock: number, entran: number) 
   marcarComoEjemplos(guardar('entries', { product: productos.Harina?.id ?? '', quantity: entran }));
 };
 
+// Con una segunda tabla de entradas la primera se puede quitar: la última la protege la estructura fija.
 export const dadaHarinaConEntradasYaConsumidas = (stock: number, entran: number, salen: number) => {
   dadaLaPlantilla('warehouse', {}, false);
+  sistema.sections[0]?.blocks.push(makeBlock('entries'));
   cargarProducto('Harina', { quantity: stock });
   guardar('entries', { product: productos.Harina?.id ?? '', quantity: entran });
   guardar('exits', { product: productos.Harina?.id ?? '', quantity: salen });

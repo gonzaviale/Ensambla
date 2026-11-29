@@ -19,11 +19,18 @@ Esta tabla es la **única fuente**. El backend la implementa en `domain/model/bl
 ## Secciones obligatorias
 
 Todo negocio tiene **al menos una** sección de cada uno de estos tipos: **Stock** (`inventory`), **Ventas**
-(`sales`), **Clientes** (`clients`) y **Gastos** (`expenses`). Si hay más de una del mismo tipo, las extra se pueden
+(`sales`), **Clientes** (`clients`), **Gastos** (`expenses`) y **Entradas** (`entries`). Si hay más de una del mismo tipo, las extra se pueden
 borrar; la última no. No se les puede cambiar el tipo. El nombre, el color y el ancho sí se pueden cambiar.
 
-Entradas, Salidas, Pedidos, Formulario, Nota y Resumen no son obligatorias. Entradas y Salidas, si existen, llevan
-columnas fijas.
+Salidas, Pedidos, Formulario, Nota y Resumen no son obligatorias. Salidas, si existe, lleva columnas fijas.
+
+Lo que se suma al stock desde WhatsApp queda anotado como una fila de Entradas (si el negocio todavía no tiene esa
+sección, se completa la estructura antes de guardar).
+
+### Con qué arranca un producto nuevo
+
+Si nadie dice otra cosa, un producto nuevo arranca con **Cantidad 0** (cuando llega de una foto, de WhatsApp o de un
+vínculo nuevo) y con **Controlar stock** marcado.
 
 ## Columnas fijas por tipo de sección
 
@@ -54,11 +61,13 @@ Fuente: lecturas del código al 2026-11-19 (backend: `CobrarVenta`, `MovimientoD
 | | `category` | Categoría | lista (conserva «Mercadería») | no | separar la mercadería de los otros gastos |
 | Entradas y Salidas | `product` | Producto | conexión a una sección Stock | sí | mover el stock del producto |
 | | `quantity` | Cantidad | número | sí | sumar o restar unidades |
+| Entradas | `date` | Fecha | fecha | no | ubicar cada ingreso en el tiempo |
 
 ### Lo que la auditoría ajustó respecto del plan
 
 - `phone` de Clientes **no es fija**: Caja solo lo muestra y lo usa en la búsqueda; si falta, nada se rompe.
-- `date` de Entradas y Salidas **no es fija**: `MovimientoDeStock` solo lee `product` y `quantity`.
+- `date` de Salidas **no es fija**: `MovimientoDeStock` solo lee `product` y `quantity`. La de Entradas sí lo es:
+  la escribe la carga por WhatsApp.
 - `customer` de Ventas admite **texto o conexión**: `CobrarVenta` guarda el nombre si no hay conexión y el id si la hay.
 - El mínimo de `quantity` no es parte del contrato: Caja lo cambia a 0,001 para vender por peso.
 

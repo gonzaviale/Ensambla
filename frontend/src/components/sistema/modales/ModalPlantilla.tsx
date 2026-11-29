@@ -18,8 +18,8 @@ const OPCIONES: Partial<
   business: [
     {
       clave: 'movements',
-      titulo: 'Entradas y salidas',
-      detalle: 'Agregar movimientos que actualizan el stock.',
+      titulo: 'Salidas de mercadería',
+      detalle: 'Registrar mermas y retiros que descuentan stock.',
     },
     {
       clave: 'expenses',
@@ -28,11 +28,6 @@ const OPCIONES: Partial<
     },
   ],
   shop: [
-    {
-      clave: 'movements',
-      titulo: 'Entradas de mercadería',
-      detalle: 'Registrar lo que comprás para sumar al stock.',
-    },
     {
       clave: 'expenses',
       titulo: 'Gastos del local',

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CATALOG } from '@/lib/sistema/catalogo';
 import { findBlock } from '@/lib/sistema/core';
 import { hoy } from '@/lib/sistema/formato';
-import type { Fila } from '@/lib/sistema/tipos';
+import { valoresDelFormularioNuevo } from '@/lib/sistema/valoresDeArranque';
+import type { Bloque, Fila } from '@/lib/sistema/tipos';
 import {
   guardarRegistro,
   guardarRegistroDelBorrador,
@@ -21,6 +22,12 @@ const AYUDA: Record<string, string> = {
   entries: 'La cantidad se suma al stock del producto.',
   exits: 'La cantidad se descuenta del stock disponible.',
   sales: 'La cantidad se descuenta del stock del producto.',
+};
+
+/** Lo que la fila nunca tuvo se muestra como en una nueva, así guardarla no lo apaga. */
+const filaParaEditar = (bloque: Bloque, filaId: string): Fila | undefined => {
+  const guardada = bloque.rows.find((fila) => fila.id === filaId);
+  return guardada && { ...valoresDelFormularioNuevo(bloque), ...guardada };
 };
 
 type Props = {
@@ -46,8 +53,8 @@ export function ModalRegistro({ bloqueId, filaId, enBorrador = false, avisoId }:
   // Una fila nueva arranca con la fecha de hoy y la primera opción de cada lista.
   const [inicial] = useState<Fila | undefined>(() => {
     if (!bloque) return undefined;
-    if (filaId) return bloque.rows.find((fila) => fila.id === filaId);
-    const nueva: Fila = { id: '', date: hoy(), time: '09:00' };
+    if (filaId) return filaParaEditar(bloque, filaId);
+    const nueva: Fila = { ...valoresDelFormularioNuevo(bloque), id: '', date: hoy(), time: '09:00' };
     for (const campo of bloque.fields)
       if (campo.type === 'select') nueva[campo.key] = campo.options?.[0] ?? '';
     return nueva;

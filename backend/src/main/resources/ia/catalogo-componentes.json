@@ -308,7 +308,7 @@
       "nombre": "Entradas",
       "singular": "entrada",
       "proposito": "Cada entrada suma unidades al stock del producto.",
-      "obligatorioEnElNegocio": false,
+      "obligatorioEnElNegocio": true,
       "campos": [
         {
           "clave": "product",
@@ -329,7 +329,7 @@
           "etiqueta": "Fecha",
           "tipo": "date",
           "obligatorio": false,
-          "fija": false
+          "fija": true
         },
         {
           "clave": "notes",
